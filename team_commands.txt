@@ -1,0 +1,46 @@
+TEAM CPU SWEEP (Linux, from the project root)
+
+Use the same project source version on all three machines. Each machine needs
+the project's Python environment and dependencies. The commands use CPU only.
+Your assignment defaults to 15 workers and each teammate defaults to 6, capped
+by the available logical CPUs. Each worker uses one Torch/BLAS compute thread.
+If memory becomes constrained, pass --workers with a smaller number.
+
+The total is 63,700 cases, so the requested 37k + 15k + 15k split becomes
+37,000 + 15,000 + 11,700 unique cases. Ordering matches the original jobs.jsonl.
+All original algorithms, seeds, shock settings, 100 episodes and 50-step limit
+are preserved. Each assignment writes its own manifest and frozen source.
+
+Your machine, cases 1–37,000
+.venv/bin/python scripts/run_team_sweep.py mine --detach
+
+Teammate 1, cases 37,001–52,000
+.venv/bin/python scripts/run_team_sweep.py teammate1 --detach
+
+Teammate 2, cases 52,001–63,700
+.venv/bin/python scripts/run_team_sweep.py teammate2 --detach
+
+Check your assignment (replace mine with the appropriate name)
+.venv/bin/python scripts/run_team_sweep.py mine --status
+tail -f results/team_consensus/mine/sweep.log
+
+Resume by repeating the launch command. Completed jobs in that assignment's
+output folder are skipped, and incomplete jobs restart from their first episode.
+Validate the assignment and create its manifest without launching workers
+.venv/bin/python scripts/run_team_sweep.py mine --dry-run
+
+Results are stored under results/team_consensus/<assignment>/ by default.
+If your original full manifest exists, mine automatically resumes cases 1–37,000
+in results/full_consensus_sweep_2026_11_28 using the frozen training source and
+reusing its completed runs. Its progress.json then reflects your assignment.
+Each folder has summary.csv, manifest.json, jobs.jsonl, progress.json,
+progress.jsonl and sweep.log. Per-case metrics and models are under runs/.
+Bring back the two teammates' assignment folders to combine results. The union
+of successful job keys across the three summaries must contain 63,700 cases.
+
+When migrating an active original sweep, stop its coordinator before launching
+mine so both coordinators do not contend for the same output folder. Check its
+PID first.
+ps -p "$(cat results/full_consensus_sweep_2026_11_28/sweep.pid)" -o pid,args
+kill -TERM "$(cat results/full_consensus_sweep_2026_11_28/sweep.pid)"
+Wait until its progress.json reports paused, then launch mine.
