@@ -1,0 +1,694 @@
+{
+  "started_at_utc": "2026-10-22T20:25:07.451861+00:00",
+  "started_at_local": "2026-10-23T01:55:07.451861+05:30",
+  "finished_at_utc": "2026-10-22T20:25:46.986330+00:00",
+  "elapsed_seconds": 39.51921195599971,
+  "suite_exit_code": 0,
+  "python_executable": "/run/media/goldfinger/DevDrive/Projects/RL/.venv/bin/python",
+  "package_versions": {
+    "torch": "2.14.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "networkx": "3.6.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "git_commit": "8bad81cba0088eae29f3cc3830872248acad4a45",
+  "command": [
+    "/run/media/goldfinger/DevDrive/Projects/RL/.venv/bin/python",
+    "-u",
+    "-c",
+    "import os, sys; sys.path.insert(0, '/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity'); os.chdir('/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity/results/verification/2026-10-22T20-25-07Z'); from src.experiments.run_priority_suite import main; main()"
+  ],
+  "source_sha256": {
+    "src/__init__.py": "aba8db80847c0c7662298e811224f67588ea8ad769011a7f5ca6e8748036d1ce",
+    "src/algorithms/__init__.py": "fd5434e03ee02b70496ea48f75370e1e42a68f0d1cc17244934baa0748e3128e",
+    "src/algorithms/bayesg.py": "067be1e71b1de95884ba8fcc3062633d2f3defe64692fb5c007356b3b4f64025",
+    "src/algorithms/ippo.py": "ace3f77196c79f06ce7c9fcd6be6c2eeab5f7afa8209de91a777be5af7fc3d1b",
+    "src/algorithms/networked_ppo.py": "14f2099a7116e6d476de5b63056e7338ad31ae876751007f707470e05bac814c",
+    "src/environments/__init__.py": "ffac7838967157ebeaeea60d3ddc7f465e3df4792fd60f97fe0f774ec9e73117",
+    "src/environments/cognac_wrapper.py": "d630ab3cd98ad5da86ab046fdb1cee686290aa815beba43caccda6fb46ce11f7",
+    "src/environments/graphs.py": "5d9013f06cc5c6872c6c9a8e3bf77e815f1f39d9950043eb921530529edbf288",
+    "src/environments/toy_consensus.py": "4023c7364ed8d76e86afd24a5edf306136d0bf5391d28ded19983b0c2470a651",
+    "src/evaluation/__init__.py": "ed1eb061f147dbc6f54d09f4e551697ddd2b1084cb98a2ee6d7d7e249c16d343",
+    "src/evaluation/generate_project_guide_pdf.py": "b8811b9fe649646e5174fa78683c04271dafbf80f8ffac91209b0c9720c915d8",
+    "src/evaluation/metrics.py": "f69a97896d992088bde7a8f5bee1f529e8c0afae522f1d644afe4956d74848f1",
+    "src/evaluation/plot_results.py": "75faad772ecb9eb2167801aff97a5c25bab6130d8732f8dedbbc0137e805d038",
+    "src/evaluation/plot_topologies.py": "dcf8f80b241652ef50c8e1042aff0e413cdca2eaf199fc8395d84ac6bbefcce0",
+    "src/experiments/__init__.py": "1bc715644871f8530d4b73584e135ab6039eacc317823825d45db2b90a29bea4",
+    "src/experiments/run_experiment.py": "d632731a7b7cfe3030d1947eaa0e3be43a83fcd6539e17ed3ef79568f2d7c534",
+    "src/experiments/run_priority_suite.py": "22658d2957fda602ac14851b9f073fc406d28c5f2c055b12aca18a3ed0527aaf",
+    "src/experiments/shock_protocol.py": "77e74c13e40fcca3bc78ea3068c76819bca4adcef79f3f850bbfa851a73ebb2c",
+    "src/models/__init__.py": "e6d86a79ec93e085fb909002365b4096075b55b6fd032929204d014816861e0a",
+    "src/models/actors.py": "cbfb4b3ca7e7872e94be43d27d1e8d68ceb0c31842955a229ce57e92905d46a3",
+    "src/models/bayes_ego.py": "086640f9e4fd21549d0775377a89d27af26940c4548c9d333bc2490231a9d388",
+    "src/models/critics.py": "52befd22bc7ef232686f22688b09fbcdc28f361ee6a0a94dd9168b8be1e02945",
+    "src/models/gnn_comm.py": "6d32daa304bac254e7109160576178257eca6dbc4edc4130125ded40ef9edc2b"
+  },
+  "experiments": [
+    {
+      "file": "priority2_no_shock/bayesg/metrics.json",
+      "episode_count_saved": 90,
+      "episode_count_fresh": 90,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 63.879999999999995,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": 5.571000000000001,
+          "fresh": 0.5818888888888866
+        },
+        "max_return": {
+          "saved": 14.777,
+          "fresh": 15.230499999999997
+        },
+        "convergence_episode": {
+          "saved": 36,
+          "fresh": 35
+        },
+        "avg_communication_cost": {
+          "saved": 0.8955797682323194,
+          "fresh": 0.9280612659012968
+        }
+      },
+      "comm_costs_identical": false,
+      "comm_costs_max_abs_diff": 0.1302177886168162
+    },
+    {
+      "file": "priority2_no_shock/ippo/metrics.json",
+      "episode_count_saved": 90,
+      "episode_count_fresh": 90,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 77.4,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": -5.613611111111108,
+          "fresh": -10.058555555555554
+        },
+        "max_return": {
+          "saved": 9.930500000000002,
+          "fresh": 7.865999999999998
+        },
+        "convergence_episode": {
+          "saved": 41,
+          "fresh": 73
+        }
+      },
+      "comm_costs_identical": true,
+      "comm_costs_max_abs_diff": 0.0
+    },
+    {
+      "file": "priority2_no_shock/networked_ppo/metrics.json",
+      "episode_count_saved": 90,
+      "episode_count_fresh": 90,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 62.33500000000001,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": 1.0991111111111118,
+          "fresh": 3.5432222222222207
+        },
+        "max_return": {
+          "saved": 13.139999999999999,
+          "fresh": 14.249499999999998
+        },
+        "convergence_episode": {
+          "saved": 65,
+          "fresh": 22
+        }
+      },
+      "comm_costs_identical": true,
+      "comm_costs_max_abs_diff": 0.0
+    },
+    {
+      "file": "priority3_hub_vs_periphery/bayesg_boundary_shock/metrics.json",
+      "episode_count_saved": 110,
+      "episode_count_fresh": 110,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 48.829629629629615,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": 4.323169893378227,
+          "fresh": 5.9142003367003335
+        },
+        "max_return": {
+          "saved": 15.160902777777777,
+          "fresh": 14.87481481481481
+        },
+        "instability_index": {
+          "saved": 11.98915888581069,
+          "fresh": 10.489833559300736
+        },
+        "shock_drop": {
+          "saved": 17.29016589506173,
+          "fresh": 18.001917438271608
+        },
+        "avg_communication_cost": {
+          "saved": 0.7672462383361125,
+          "fresh": 0.7724738880638535
+        }
+      },
+      "comm_costs_identical": false,
+      "comm_costs_max_abs_diff": 0.05398452281951904,
+      "pre_shock_mask_identical": false,
+      "pre_shock_mask_max_abs_diff": 0.036887943744659424,
+      "post_shock_mask_identical": false,
+      "post_shock_mask_max_abs_diff": 0.04301747679710388
+    },
+    {
+      "file": "priority3_hub_vs_periphery/bayesg_hub_shock/metrics.json",
+      "episode_count_saved": 110,
+      "episode_count_fresh": 110,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 41.38024691358024,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": 0.32976921997755326,
+          "fresh": 1.6728535353535332
+        },
+        "max_return": {
+          "saved": 15.160902777777777,
+          "fresh": 13.56631944444444
+        },
+        "instability_index": {
+          "saved": 15.624049255592876,
+          "fresh": 16.42518307583929
+        },
+        "adaptation_latency": {
+          "saved": 3,
+          "fresh": 4
+        },
+        "shock_drop": {
+          "saved": 25.815721450617282,
+          "fresh": 41.62364583333334
+        },
+        "avg_communication_cost": {
+          "saved": 0.6296777860879871,
+          "fresh": 0.6457505699959373
+        }
+      },
+      "comm_costs_identical": false,
+      "comm_costs_max_abs_diff": 0.13890153169631958,
+      "pre_shock_mask_identical": false,
+      "pre_shock_mask_max_abs_diff": 0.036887943744659424,
+      "post_shock_mask_identical": false,
+      "post_shock_mask_max_abs_diff": 0.09318017959594727
+    },
+    {
+      "file": "priority3_hub_vs_periphery/netppo_boundary_shock/metrics.json",
+      "episode_count_saved": 110,
+      "episode_count_fresh": 110,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 52.41975308641974,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": -6.752699214365883,
+          "fresh": -6.48078984287318
+        },
+        "max_return": {
+          "saved": 12.241666666666667,
+          "fresh": 11.706041666666662
+        },
+        "convergence_episode": {
+          "saved": 26,
+          "fresh": 33
+        },
+        "instability_index": {
+          "saved": 23.442122282597406,
+          "fresh": 25.86961573706577
+        },
+        "shock_drop": {
+          "saved": 61.98480709876542,
+          "fresh": 62.23036651234567
+        }
+      },
+      "comm_costs_identical": true,
+      "comm_costs_max_abs_diff": 0.0
+    },
+    {
+      "file": "priority3_hub_vs_periphery/netppo_hub_shock/metrics.json",
+      "episode_count_saved": 110,
+      "episode_count_fresh": 110,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 64.9654320987654,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": -11.735819304152637,
+          "fresh": -6.603169191919195
+        },
+        "max_return": {
+          "saved": 12.241666666666667,
+          "fresh": 11.706041666666662
+        },
+        "convergence_episode": {
+          "saved": 26,
+          "fresh": 33
+        },
+        "instability_index": {
+          "saved": 30.74208226538842,
+          "fresh": 28.816854020956303
+        },
+        "adaptation_latency": {
+          "saved": 20,
+          "fresh": 15
+        },
+        "shock_drop": {
+          "saved": 60.70690586419753,
+          "fresh": 62.18123070987654
+        }
+      },
+      "comm_costs_identical": true,
+      "comm_costs_max_abs_diff": 0.0
+    },
+    {
+      "file": "priority3_random_shock/bayesg/metrics.json",
+      "episode_count_saved": 110,
+      "episode_count_fresh": 110,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 63.879999999999995,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": 5.076609461966603,
+          "fresh": -0.5569035250463856
+        },
+        "max_return": {
+          "saved": 14.302999999999999,
+          "fresh": 13.827346938775507
+        },
+        "convergence_episode": {
+          "saved": 36,
+          "fresh": 35
+        },
+        "instability_index": {
+          "saved": 8.888172264532265,
+          "fresh": 11.412198919517186
+        },
+        "adaptation_latency": {
+          "saved": 3,
+          "fresh": 9
+        },
+        "shock_drop": {
+          "saved": 33.95069387755102,
+          "fresh": 38.42231122448979
+        },
+        "avg_communication_cost": {
+          "saved": 0.7477957438461387,
+          "fresh": 0.7487573844135986
+        }
+      },
+      "comm_costs_identical": false,
+      "comm_costs_max_abs_diff": 0.1579551259676616,
+      "pre_shock_mask_identical": false,
+      "pre_shock_mask_max_abs_diff": 0.037607014179229736,
+      "post_shock_mask_identical": false,
+      "post_shock_mask_max_abs_diff": 0.07860642671585083
+    },
+    {
+      "file": "priority3_random_shock/ippo/metrics.json",
+      "episode_count_saved": 110,
+      "episode_count_fresh": 110,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 77.4,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": -3.5245547309833043,
+          "fresh": -8.391219851576999
+        },
+        "max_return": {
+          "saved": 9.967193877551022,
+          "fresh": 7.075102040816324
+        },
+        "convergence_episode": {
+          "saved": 41,
+          "fresh": 78
+        },
+        "instability_index": {
+          "saved": 19.422596027596335,
+          "fresh": 28.66803184007338
+        },
+        "adaptation_latency": {
+          "saved": 3,
+          "fresh": 4
+        },
+        "shock_drop": {
+          "saved": 47.658688775510235,
+          "fresh": 30.102836734693906
+        }
+      },
+      "comm_costs_identical": true,
+      "comm_costs_max_abs_diff": 0.0
+    },
+    {
+      "file": "priority3_random_shock/networked_ppo/metrics.json",
+      "episode_count_saved": 110,
+      "episode_count_fresh": 110,
+      "saved_metrics_recompute": true,
+      "fresh_metrics_recompute": true,
+      "returns_identical": false,
+      "returns_close_1e_7": false,
+      "max_return_difference": 68.75510204081635,
+      "scalar_differences": {
+        "mean_return": {
+          "saved": -4.825528756957332,
+          "fresh": -2.0682142857142893
+        },
+        "max_return": {
+          "saved": 9.041,
+          "fresh": 13.112999999999998
+        },
+        "convergence_episode": {
+          "saved": 14,
+          "fresh": 22
+        },
+        "instability_index": {
+          "saved": 25.685604917585415,
+          "fresh": 17.193633516657414
+        },
+        "adaptation_latency": {
+          "saved": 22,
+          "fresh": 31
+        },
+        "shock_drop": {
+          "saved": 57.19223469387757,
+          "fresh": 46.18313775510205
+        }
+      },
+      "comm_costs_identical": true,
+      "comm_costs_max_abs_diff": 0.0
+    }
+  ],
+  "summary_consistency": [
+    {
+      "group": "priority2_no_shock",
+      "label": "ippo",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority2_no_shock",
+      "label": "networked_ppo",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority2_no_shock",
+      "label": "bayesg",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority3_random_shock",
+      "label": "ippo",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority3_random_shock",
+      "label": "networked_ppo",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority3_random_shock",
+      "label": "bayesg",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority3_hub_vs_periphery",
+      "label": "NetPPO (Hub Shock)",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority3_hub_vs_periphery",
+      "label": "NetPPO (Boundary Shock)",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority3_hub_vs_periphery",
+      "label": "BayesG (Hub Shock)",
+      "summary_equals_individual": true
+    },
+    {
+      "group": "priority3_hub_vs_periphery",
+      "label": "BayesG (Boundary Shock)",
+      "summary_equals_individual": true
+    }
+  ],
+  "run_latest_differences": {
+    "adaptation_latency": {
+      "saved": 9,
+      "recomputed": 11
+    }
+  },
+  "run_latest_missing_metadata": [
+    "algorithm",
+    "topology",
+    "num_agents",
+    "comm_costs"
+  ],
+  "readme_numeric_checks": {
+    "total": 44,
+    "matching": 44
+  },
+  "plot_checks": [
+    {
+      "file": "priority2_no_shock/ippo/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 3.428368366073021
+    },
+    {
+      "file": "priority2_no_shock/networked_ppo/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 4.0464365971107545
+    },
+    {
+      "file": "priority2_no_shock/bayesg/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 3.5658946724757317
+    },
+    {
+      "file": "priority3_random_shock/ippo/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 4.852768987744911
+    },
+    {
+      "file": "priority3_random_shock/networked_ppo/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 4.789556676603225
+    },
+    {
+      "file": "priority3_random_shock/bayesg/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 4.5150775815944355
+    },
+    {
+      "file": "priority3_hub_vs_periphery/netppo_hub_shock/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 5.013175367525287
+    },
+    {
+      "file": "priority3_hub_vs_periphery/netppo_boundary_shock/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 4.917646309460114
+    },
+    {
+      "file": "priority3_hub_vs_periphery/bayesg_hub_shock/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 4.380183953731305
+    },
+    {
+      "file": "priority3_hub_vs_periphery/bayesg_boundary_shock/learning_curve.png",
+      "saved_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "regenerated_dimensions": [
+        735,
+        1335,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": 4.145124206986165
+    },
+    {
+      "file": "priority2_no_shock/no_shock_comparison.png",
+      "saved_dimensions": [
+        971,
+        1781,
+        4
+      ],
+      "regenerated_dimensions": [
+        972,
+        1782,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": null
+    },
+    {
+      "file": "priority3_random_shock/shock_comparison.png",
+      "saved_dimensions": [
+        971,
+        1781,
+        4
+      ],
+      "regenerated_dimensions": [
+        972,
+        1782,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": null
+    },
+    {
+      "file": "priority3_hub_vs_periphery/hub_vs_periphery.png",
+      "saved_dimensions": [
+        917,
+        2501,
+        4
+      ],
+      "regenerated_dimensions": [
+        918,
+        2502,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": null
+    },
+    {
+      "file": "priority4_edge_pruning/bayesg_edge_pruning.png",
+      "saved_dimensions": [
+        1871,
+        2317,
+        4
+      ],
+      "regenerated_dimensions": [
+        1872,
+        2317,
+        4
+      ],
+      "pixels_identical": false,
+      "mean_abs_pixel_difference": null
+    }
+  ],
+  "visual_inspection": {
+    "plots_reviewed": [
+      "priority2_no_shock/no_shock_comparison.png",
+      "priority4_edge_pruning/bayesg_edge_pruning.png"
+    ],
+    "observation": "Saved and regenerated-from-saved-data plots show consistent curve and mask patterns. Rendering/layout differ, so no pixel-identical reproduction is claimed."
+  },
+  "conclusion": "Saved main summaries and metric calculations agree internally, but none of the ten fresh training return arrays reproduces the corresponding saved array in this environment. The cause is not established; original software/hardware/configuration provenance is incomplete."
+}

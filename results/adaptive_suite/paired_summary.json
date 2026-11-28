@@ -1,0 +1,2882 @@
+[
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 0.05119047619047619,
+      "low": 0.0071428571428571175,
+      "high": 0.11071428571428577,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 2.4999999999999973,
+      "low": 0.28571428571428326,
+      "high": 5.999999999999995,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.4,
+      "low": 0.0,
+      "high": 1.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0001806011756261272,
+      "low": -0.0005224601268768447,
+      "high": 0.00016125777562459032,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": -0.005952380952380931,
+      "low": -0.050000000000000044,
+      "high": 0.03452380952380958,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.9999999999999971,
+      "low": -3.3571428571428585,
+      "high": 1.3928571428571501,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.4,
+      "low": 0.0,
+      "high": 1.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.8501212171792984,
+      "low": 0.8497152631203333,
+      "high": 0.8505357798139255,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 0.0011904761904762307,
+      "low": -0.0488095238095239,
+      "high": 0.042857142857142885,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.46428571428571386,
+      "low": -3.035714285714289,
+      "high": 1.5000000000000058,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.4,
+      "low": -1.2,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.14987878282070163,
+      "low": -0.15028473687966676,
+      "high": -0.14946422018607458,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -0.013095238095238004,
+      "low": -0.06904761904761894,
+      "high": 0.030952380952380842,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.0000000000000029,
+      "low": -3.357142857142861,
+      "high": 0.9642857142857139,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.4,
+      "low": 0.0,
+      "high": 1.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0002836716135342865,
+      "low": -0.0004974715590478018,
+      "high": -0.00011214427153261042,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": -0.030952380952380933,
+      "low": -0.07261904761904758,
+      "high": 0.010714285714285721,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.8571428571428554,
+      "low": -4.071428571428567,
+      "high": 0.14285714285713597,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -0.6,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -7.805450757381039e-06,
+      "low": -0.00043562832673396115,
+      "high": 0.00042001742521919906,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -4.4408920985006264e-17,
+      "low": -0.013095238095238094,
+      "high": 0.01428571428571419,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.5,
+      "low": -1.3214285714285723,
+      "high": 0.32142857142857506,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -1.2,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0820376147588093,
+      "low": 0.05691530609130842,
+      "high": 0.10579986335039135,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 0.03400000000000003,
+      "low": 0.008499999999999952,
+      "high": 0.05950000000000011,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 3.475,
+      "low": 1.5,
+      "high": 5.25,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0001902653773625307,
+      "low": -0.0003634312907854209,
+      "high": -6.281918287271981e-05,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 0.08350000000000017,
+      "low": 0.024499999999999966,
+      "high": 0.1385000000000002,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 7.725000000000011,
+      "low": 2.225000000000006,
+      "high": 13.025000000000016,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.850178946654002,
+      "low": 0.8499837583144506,
+      "high": 0.8503823730429012,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 0.025500000000000078,
+      "low": -0.007499999999999884,
+      "high": 0.05950000000000029,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 3.05,
+      "low": 0.85,
+      "high": 5.574999999999994,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.14982105334599805,
+      "low": -0.15001624168554933,
+      "high": -0.14961762695709868,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 0.034499999999999795,
+      "low": 0.0004999999999997673,
+      "high": 0.06849999999999982,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 3.399999999999994,
+      "low": 0.09999999999998863,
+      "high": 6.7,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00011478736003243118,
+      "low": -0.00010844751199086122,
+      "high": 0.0003461932261784151,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 0.0424999999999998,
+      "low": 0.008999999999999852,
+      "high": 0.06749999999999967,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 4.225,
+      "low": 1.1749999999999943,
+      "high": 6.750000000000005,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00027220526933671165,
+      "low": -2.0591262976243917e-05,
+      "high": 0.0004993657350539582,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 0.051000000000000066,
+      "low": 0.01650000000000009,
+      "high": 0.0885000000000001,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 5.149999999999994,
+      "low": 1.3749999999999942,
+      "high": 9.05,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0008180830279987505,
+      "low": 0.0003269562681516902,
+      "high": 0.0012977038224541103,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 0.030833333333333313,
+      "low": -1.3322676295501878e-16,
+      "high": 0.05916666666666685,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 2.2499999999999942,
+      "low": 0.5499999999999886,
+      "high": 3.95,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.4,
+      "low": -1.2,
+      "high": 0.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.00018397585550928853,
+      "low": -0.0004956330617265747,
+      "high": 0.00016040232578915515,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 0.020000000000000018,
+      "low": -0.019166666666666644,
+      "high": 0.07083333333333348,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.675000000000003,
+      "low": -0.7499999999999915,
+      "high": 4.775000000000006,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.6,
+      "low": -2.4,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.8499601552049321,
+      "low": 0.8495798373381298,
+      "high": 0.8503404730717342,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 0.02833333333333332,
+      "low": -0.02083333333333357,
+      "high": 0.07750000000000021,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.7,
+      "low": -1.1000000000000085,
+      "high": 4.525000000000006,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.150039844795068,
+      "low": -0.1504201626618702,
+      "high": -0.14965952692826576,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 0.06750000000000003,
+      "low": -0.005833333333333491,
+      "high": 0.16166666666666699,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 2.8750000000000027,
+      "low": -1.4000000000000028,
+      "high": 8.350000000000003,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0003930266499517554,
+      "low": -0.0009042898774145103,
+      "high": 0.00013697441418987212,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 0.009166666666666634,
+      "low": -0.042500000000000294,
+      "high": 0.054166666666666696,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.6999999999999972,
+      "low": -2.3250000000000055,
+      "high": 3.125,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00013934636513404097,
+      "low": -0.000225421285629146,
+      "high": 0.0005486005703608354,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 0.0283333333333335,
+      "low": -0.009999999999999964,
+      "high": 0.05500000000000034,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.6499999999999972,
+      "low": -0.6250000000000057,
+      "high": 3.3749999999999973,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -1.2,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00010512639681508063,
+      "low": -0.0004496637105940282,
+      "high": 0.0006469793200493789,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 0.020000000000000063,
+      "low": 0.0033333333333331883,
+      "high": 0.03666666666666698,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.375,
+      "low": -0.1250000000000057,
+      "high": 2.8750000000000058,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.4,
+      "low": -1.2,
+      "high": 0.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.00021436233123144354,
+      "low": -0.0004360663175583479,
+      "high": 5.499243736384329e-07,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 0.000833333333333286,
+      "low": -0.020000000000000108,
+      "high": 0.021666666666666678,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.6250000000000085,
+      "low": -0.6249999999999859,
+      "high": 1.8500000000000056,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.6,
+      "low": -2.4,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.8500068724354108,
+      "low": 0.8497231007615728,
+      "high": 0.8502753862261772,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 0.019999999999999886,
+      "low": -0.01916666666666713,
+      "high": 0.07333333333333347,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.0249999999999972,
+      "low": -1.1750000000000143,
+      "high": 3.725,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.14999312756458916,
+      "low": -0.1502768992384273,
+      "high": -0.1497246137738228,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 0.06333333333333332,
+      "low": 0.016666666666666295,
+      "high": 0.09916666666666703,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 2.8250000000000113,
+      "low": 0.4250000000000057,
+      "high": 5.176249999999996,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0003810700376828402,
+      "low": -0.0008510879675546646,
+      "high": 8.894789218898414e-05,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 0.03166666666666651,
+      "low": -0.004166666666666874,
+      "high": 0.06583333333333323,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.3500000000000028,
+      "low": -0.7999999999999972,
+      "high": 3.5000000000000027,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00011405468781793271,
+      "low": -0.00023714634180060923,
+      "high": 0.0004767223864793695,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 0.012499999999999867,
+      "low": -0.01666666666666705,
+      "high": 0.043333333333333265,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.85,
+      "low": -1.0500000000000114,
+      "high": 2.825,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -1.2,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0002751262942949584,
+      "low": -9.497074286257678e-06,
+      "high": 0.0005597496628761744,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": -0.014285714285714323,
+      "low": -0.1416666666666671,
+      "high": 0.07023809523809547,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.5714285714285694,
+      "low": -6.999999999999991,
+      "high": 1.714285714285711,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.4,
+      "low": 0.0,
+      "high": 3.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00018095941543583294,
+      "low": -3.298854430513476e-05,
+      "high": 0.0004339300672213442,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": -0.03809523809523814,
+      "low": -0.09285714285714305,
+      "high": 0.0,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.8571428571428612,
+      "low": -4.249999999999997,
+      "high": 0.24999999999998862,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.4,
+      "low": 0.0,
+      "high": 3.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.8508605573773383,
+      "low": 0.8506170710444451,
+      "high": 0.8512767151117325,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": -0.03928571428571437,
+      "low": -0.09880952380952408,
+      "high": 0.028571428571428647,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.9285714285714306,
+      "low": -4.7142857142857135,
+      "high": 0.928571428571422,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.4,
+      "low": 0.0,
+      "high": 3.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.14913944262266157,
+      "low": -0.14938292895555497,
+      "high": -0.14872328488826744,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 0.001190476190476053,
+      "low": -0.06785714285714298,
+      "high": 0.07023809523809507,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.10714285714285268,
+      "low": -2.928571428571428,
+      "high": 3.1785714285714137,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.4,
+      "low": 0.0,
+      "high": 3.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0003279263138771471,
+      "low": 3.62041155498094e-05,
+      "high": 0.0006337988456089682,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": -0.013095238095238316,
+      "low": -0.08928571428571482,
+      "high": 0.06666666666666647,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.7857142857142889,
+      "low": -3.8928571428571415,
+      "high": 2.821428571428561,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.4,
+      "low": 0.0,
+      "high": 3.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00028316603501639116,
+      "low": 1.759624878570065e-05,
+      "high": 0.0006272483666737161,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -0.015476190476190688,
+      "low": -0.06309523809523823,
+      "high": 0.03217261904761859,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.2142857142857195,
+      "low": -3.714285714285708,
+      "high": 0.9999999999999887,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.6,
+      "low": -1.2,
+      "high": 3.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.09841282947460805,
+      "low": 0.08198126209576917,
+      "high": 0.11484439685344694,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 0.028500000000000237,
+      "low": 0.005000000000000293,
+      "high": 0.05300000000000025,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 2.9000000000000057,
+      "low": 0.6750000000000227,
+      "high": 5.15,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -1.7456610997568234e-05,
+      "low": -0.00027974783182145303,
+      "high": 0.00024483460982631654,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 0.08250000000000002,
+      "low": 0.0009999999999999343,
+      "high": 0.1689999999999999,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 6.6,
+      "low": -0.175,
+      "high": 14.225,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.8506360256671905,
+      "low": 0.850298025608063,
+      "high": 0.8509673685550689,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": -0.016999999999999727,
+      "low": -0.07449999999999983,
+      "high": 0.04150000000000018,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.45,
+      "low": -5.25,
+      "high": 4.15,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.1493639743328094,
+      "low": -0.14970197439193705,
+      "high": -0.149032631444931,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 0.018000000000000016,
+      "low": -0.026499999999999836,
+      "high": 0.06249999999999987,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.9750000000000056,
+      "low": -1.8,
+      "high": 5.7500000000000115,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0001700024088224339,
+      "low": -4.699928363165462e-05,
+      "high": 0.00038144572973257683,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 0.03850000000000016,
+      "low": -0.003999999999999959,
+      "high": 0.07750000000000021,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 4.125,
+      "low": -0.375,
+      "high": 8.175,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00021153041124348791,
+      "low": -7.838687896715158e-05,
+      "high": 0.0005567570368447905,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 0.03399999999999994,
+      "low": -0.04400000000000022,
+      "high": 0.11499999999999999,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 3.25,
+      "low": -3.15,
+      "high": 10.9,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0010633095542589733,
+      "low": 0.00039647803306575025,
+      "high": 0.001727132550875332,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": -0.027499999999999903,
+      "low": -0.08249999999999998,
+      "high": 0.02500000000000018,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.8749999999999916,
+      "low": -4.599999999999985,
+      "high": 0.6768749999999873,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.00025682468811674133,
+      "low": -0.0005990189512570688,
+      "high": 0.00011493471860872795,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": -0.0016666666666666162,
+      "low": -0.03916666666666648,
+      "high": 0.039166666666666704,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.6500000000000057,
+      "low": -1.65,
+      "high": 3.0250000000000115,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.6,
+      "low": 0.0,
+      "high": 1.8,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.8503632451812427,
+      "low": 0.849960129459699,
+      "high": 0.8506769155979157,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": -0.0058333333333332234,
+      "low": -0.06666666666666683,
+      "high": 0.06333333333333364,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.075,
+      "low": -3.4250000000000056,
+      "high": 3.5750000000000086,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.14963675481875735,
+      "low": -0.15003987054030093,
+      "high": -0.14932308440208436,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -0.012499999999999867,
+      "low": -0.07666666666666666,
+      "high": 0.05166666666666693,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.45,
+      "low": -4.175000000000009,
+      "high": 3.0250000000000057,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.00014003305037812996,
+      "low": -0.0006315104921657211,
+      "high": 0.000252000586191814,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 0.026666666666666616,
+      "low": -0.01000000000000032,
+      "high": 0.05583333333333344,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.2000000000000057,
+      "low": -1.3,
+      "high": 3.100000000000011,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0004518853267033274,
+      "low": -0.0008512821674346638,
+      "high": -0.00013775245348608413,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -0.010000000000000054,
+      "low": -0.0841666666666669,
+      "high": 0.07416666666666667,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.25,
+      "low": -4.575000000000008,
+      "high": 4.2250000000000085,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00047967406908679957,
+      "low": -0.00013756543397893672,
+      "high": 0.0010346559325855377,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": -0.019166666666666686,
+      "low": -0.10254166666666659,
+      "high": 0.05249999999999986,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -1.2499999999999942,
+      "low": -5.775000000000003,
+      "high": 2.600000000000011,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.00010881950060526169,
+      "low": -0.0005643077929813556,
+      "high": 0.0003862857302029843,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 0.013333333333333242,
+      "low": -0.013333333333333374,
+      "high": 0.04166666666666656,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1.6500000000000028,
+      "low": -0.024999999999994315,
+      "high": 3.325,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.6,
+      "low": 0.0,
+      "high": 1.8,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.8505925954023997,
+      "low": 0.8499597276926041,
+      "high": 0.8512306547125181,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": -0.010000000000000097,
+      "low": -0.05833333333333353,
+      "high": 0.030833333333333268,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.425,
+      "low": -2.8000000000000114,
+      "high": 3.0750000000000113,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.1494074045976003,
+      "low": -0.15004027230739594,
+      "high": -0.14876934528748192,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -0.018333333333333313,
+      "low": -0.07833333333333345,
+      "high": 0.036666666666666806,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -0.575,
+      "low": -4.300000000000011,
+      "high": 2.3750000000000058,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00011099656025559401,
+      "low": -0.0008069386879604012,
+      "high": 0.0007870073556898616,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 0.005833333333333357,
+      "low": -0.09000000000000016,
+      "high": 0.12250000000000019,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.22500000000000284,
+      "low": -5.175,
+      "high": 7.0750000000000055,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -5.691425402960526e-05,
+      "low": -0.0005640379150708031,
+      "high": 0.0004704508384069328,
+      "n": 5
+    }
+  },
+  {
+    "environment": "cognac_sysadmin",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 0.003333333333333277,
+      "low": -0.07250000000000027,
+      "high": 0.060000000000000143,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 0.8999999999999971,
+      "low": -3.6500000000000172,
+      "high": 4.150000000000008,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": 0.0,
+      "high": 2.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0007820546984671717,
+      "low": -0.0001608913342156848,
+      "high": 0.0017723825494448064,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 1.9160544217687085,
+      "low": 0.3024489795918379,
+      "high": 3.5296598639455787,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 89.32142857142858,
+      "low": 5.407142857142839,
+      "high": 176.84897959183672,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -2.6,
+      "low": -5.8,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.005814833459039881,
+      "low": -0.011626367800508297,
+      "high": 0.019662653942455588,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 11.048639455782316,
+      "low": 0.20350340136054684,
+      "high": 19.05166666666667,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 606.2214285714286,
+      "low": 137.30102040816334,
+      "high": 1011.3438775510203,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -1.6,
+      "high": 1.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.7268346709132814,
+      "low": 0.624407597405628,
+      "high": 0.8292617444209347,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 1.9272789115646287,
+      "low": -6.433707482993197,
+      "high": 9.413401360544222,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 170.43469387755113,
+      "low": -224.79795918367336,
+      "high": 560.472448979592,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.6,
+      "low": 0.0,
+      "high": 1.8,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.2731653290867187,
+      "low": -0.375592402594372,
+      "high": -0.17073825557906536,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 0.6171428571428577,
+      "low": -1.380340136054423,
+      "high": 2.5279931972789127,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 30.46938775510204,
+      "low": -80.12959183673476,
+      "high": 132.15102040816328,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.6,
+      "low": 0.0,
+      "high": 1.8,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0801001953289685,
+      "low": -0.15238725294286504,
+      "high": -0.0156697911708638,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": -0.7997959183673459,
+      "low": -3.6424149659863927,
+      "high": 2.0428231292517016,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -50.93775510204081,
+      "low": -204.34897959183675,
+      "high": 102.47346938775513,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -3.2,
+      "low": -9.6,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0362371578033444,
+      "low": -0.07652654925318121,
+      "high": -0.003586092824881315,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "action",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 1.1869727891156476,
+      "low": -8.62425170068027,
+      "high": 9.464659863945581,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 82.77448979591841,
+      "low": -383.8142857142857,
+      "high": 524.7367346938776,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.8,
+      "low": -3.2,
+      "high": 1.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.022405380950193954,
+      "low": -0.09646625244729792,
+      "high": 0.15748455670501485,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 2.5397500000000006,
+      "low": 0.7641750000000009,
+      "high": 4.199125,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 186.99500000000006,
+      "low": 62.70500000000003,
+      "high": 326.90749999999997,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0013817313640060336,
+      "low": -0.04037133533545725,
+      "high": 0.02651931744366114,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 13.751425000000001,
+      "low": 7.8583500000000015,
+      "high": 19.34225,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1346.5312499999998,
+      "low": 795.9412500000001,
+      "high": 1885.7574999999997,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.7540815300534083,
+      "low": 0.653037924893719,
+      "high": 0.8470907217900002,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 6.25205,
+      "low": 3.6362499999999995,
+      "high": 9.073275,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 559.5725,
+      "low": 278.6525,
+      "high": 840.4925,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.24591846994659167,
+      "low": -0.34696207510628085,
+      "high": -0.15290927820999972,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 2.221725,
+      "low": 0.15912500000000093,
+      "high": 4.314525,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 144.42875000000004,
+      "low": 13.577500000000033,
+      "high": 275.28000000000003,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.059956297999623896,
+      "low": -0.12070730548679931,
+      "high": 0.0007240501115628017,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 2.4258750000000004,
+      "low": 0.07362500000000036,
+      "high": 4.778125000000001,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 233.18500000000003,
+      "low": 60.5625,
+      "high": 405.8075,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.012601353850839981,
+      "low": -0.09119374487619769,
+      "high": 0.03762439148011596,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "none",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 1.6617749999999993,
+      "low": -0.45494999999999963,
+      "high": 3.778499999999999,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 165.53249999999997,
+      "low": 23.472500000000004,
+      "high": 311.00874999999996,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.0161469962524597,
+      "low": -0.17434069527008828,
+      "high": 0.1508958131765079,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 6.737958333333333,
+      "low": 0.9850416666666666,
+      "high": 13.255708333333335,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 329.73625000000004,
+      "low": 60.62374999999997,
+      "high": 619.1875,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.4,
+      "low": 0.0,
+      "high": 3.8,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.002588779500294169,
+      "low": -0.04118717834631878,
+      "high": 0.02716146410714775,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 16.9775,
+      "low": 9.163791666666665,
+      "high": 24.791208333333334,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 890.69625,
+      "low": 490.89874999999995,
+      "high": 1290.49375,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": -0.6,
+      "high": 3.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.7368313080868951,
+      "low": 0.6313544025221204,
+      "high": 0.8423082136516697,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 3.770083333333332,
+      "low": 0.7522083333333317,
+      "high": 6.854333333333335,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 164.41499999999996,
+      "low": 13.022499999999985,
+      "high": 372.5949999999999,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 2.0,
+      "low": 0.2,
+      "high": 4.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.2631686919131049,
+      "low": -0.3686455974778796,
+      "high": -0.1576917863483302,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -0.34258333333333413,
+      "low": -2.265458333333334,
+      "high": 1.0054166666666657,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -43.24874999999999,
+      "low": -146.88749999999996,
+      "high": 39.88125,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.2,
+      "low": 0.0,
+      "high": 2.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.06432607157548849,
+      "low": -0.15725308409965139,
+      "high": 0.0017621388795836302,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 3.90175,
+      "low": -1.5978333333333339,
+      "high": 11.302000000000001,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 183.6975,
+      "low": -80.39625,
+      "high": 524.1225000000001,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.017150467446656558,
+      "low": -0.07350901551359401,
+      "high": 0.01638265333662281,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": 2.4302916666666654,
+      "low": -1.2494583333333344,
+      "high": 7.169208333333332,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 145.8375,
+      "low": -51.55250000000001,
+      "high": 398.09499999999997,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.6,
+      "low": -0.6,
+      "high": 4.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.036204371641068066,
+      "low": -0.17721524882172596,
+      "high": 0.1282067576016093,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": 5.198333333333333,
+      "low": 0.7651666666666671,
+      "high": 9.712833333333332,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 291.7275000000001,
+      "low": 64.55625,
+      "high": 518.8987500000001,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.4,
+      "low": 0.0,
+      "high": 3.8,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.014819621686504103,
+      "low": -0.01694574908936124,
+      "high": 0.05421041827370152,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 14.118541666666667,
+      "low": 5.739624999999998,
+      "high": 22.976375,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 794.2725,
+      "low": 371.84749999999997,
+      "high": 1216.6975,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.0,
+      "low": -0.6,
+      "high": 3.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.750766329956598,
+      "low": 0.6653190223636601,
+      "high": 0.8362136375495357,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 0.989291666666665,
+      "low": -4.080000000000002,
+      "high": 8.433791666666664,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 102.06249999999994,
+      "low": -186.87500000000003,
+      "high": 497.64499999999987,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 2.0,
+      "low": 0.2,
+      "high": 4.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.24923367004340208,
+      "low": -0.3346809776363399,
+      "high": -0.1637863624504642,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -2.6138750000000006,
+      "low": -5.901125000000002,
+      "high": 0.4979166666666659,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -112.31125,
+      "low": -281.13874999999996,
+      "high": 42.705000000000005,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.2,
+      "low": 0.0,
+      "high": 2.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.04443202038023042,
+      "low": -0.10519432491959342,
+      "high": -0.0011948965520774957,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 0.8208333333333316,
+      "low": -4.243458333333335,
+      "high": 6.456291666666663,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 85.4275,
+      "low": -156.38249999999994,
+      "high": 365.41124999999994,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.2,
+      "low": 0.0,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.0019245415011639455,
+      "low": -0.04102701833874154,
+      "high": 0.042606643153314396,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "ring",
+    "regime": "transient_reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -0.822000000000001,
+      "low": -6.079666666666668,
+      "high": 4.897833333333333,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 25.422499999999967,
+      "low": -214.12875000000003,
+      "high": 305.2824999999999,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 1.6,
+      "low": -0.6,
+      "high": 4.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.020339409212426496,
+      "low": -0.1483273983998087,
+      "high": 0.13204617386395126,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": -2.9973469387755114,
+      "low": -10.052925170068029,
+      "high": 3.0875170068027193,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -199.20510204081637,
+      "low": -589.0173469387755,
+      "high": 110.31938775510199,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -0.6,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.00737673684083553,
+      "low": -0.007756374270255173,
+      "high": 0.033087772241937374,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 7.1745238095238095,
+      "low": -0.7107482993197292,
+      "high": 16.095272108843538,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 379.6214285714286,
+      "low": -72.97346938775505,
+      "high": 874.4489795918369,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -2.4,
+      "high": 3.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.7749722157858875,
+      "low": 0.6975862603334957,
+      "high": 0.8458257824729657,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": -5.618877551020409,
+      "low": -11.427380952380956,
+      "high": -0.1805102040816328,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -268.0173469387756,
+      "low": -613.2663265306121,
+      "high": 33.63775510204083,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.6,
+      "low": -1.8,
+      "high": 3.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.22502778421411254,
+      "low": -0.30241373966650426,
+      "high": -0.15417421752703436,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -1.7640476190476206,
+      "low": -7.346122448979592,
+      "high": 3.818027210884351,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -128.84081632653064,
+      "low": -416.2816326530612,
+      "high": 150.47068877550703,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.4,
+      "low": -0.8,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.011606344075361652,
+      "low": -0.03537863231729541,
+      "high": 0.01023461452708343,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": -2.0943537414965996,
+      "low": -9.998197278911565,
+      "high": 4.048809523809521,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -150.63469387755103,
+      "low": -592.4785714285714,
+      "high": 208.76122448979578,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.6,
+      "low": 0.0,
+      "high": 1.8,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.006146218018571381,
+      "low": -0.016571984780862747,
+      "high": 0.03541487339269243,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "action",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -1.2408843537414975,
+      "low": -8.860544217687075,
+      "high": 6.87639455782313,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -72.59693877551027,
+      "low": -532.9867346938776,
+      "high": 365.4591836734694,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -1.8,
+      "low": -6.0049999999999955,
+      "high": 2.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.005858225810097784,
+      "low": -0.045701653613272095,
+      "high": 0.057418105233467666,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": -0.9041249999999996,
+      "low": -2.630549999999999,
+      "high": 0.9323249999999991,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -67.215,
+      "low": -214.54749999999996,
+      "high": 89.9512499999999,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.019593392102061857,
+      "low": -0.04224887267632307,
+      "high": -0.0032623709579500783,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 12.179975,
+      "low": 4.798800000000001,
+      "high": 17.0002,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 1184.58125,
+      "low": 512.1324999999999,
+      "high": 1644.8250000000003,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.7610323646514894,
+      "low": 0.6839452546099727,
+      "high": 0.8381194746930062,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 2.5517499999999997,
+      "low": -1.6091749999999998,
+      "high": 5.722325000000001,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 218.55375000000004,
+      "low": -147.55,
+      "high": 511.16375000000005,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.23896763534851057,
+      "low": -0.3160547453900273,
+      "high": -0.16188052530699387,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": 1.4881999999999997,
+      "low": -0.6231499999999999,
+      "high": 3.59955,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 61.63000000000002,
+      "low": -61.24374999999998,
+      "high": 201.26874999999995,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.03050815712532815,
+      "low": -0.06322743353947753,
+      "high": -0.00603572564902446,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": 2.4509250000000002,
+      "low": -0.7883249999999997,
+      "high": 7.129750000000001,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 169.0875,
+      "low": -109.94874999999995,
+      "high": 521.4675,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.03082488066419542,
+      "low": -0.053881865917551196,
+      "high": -0.011621057105345712,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "none",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -2.6982500000000003,
+      "low": -5.254900000000001,
+      "high": -0.4832749999999992,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -237.225,
+      "low": -434.47875000000005,
+      "high": -86.50125,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.06527019582665464,
+      "low": -0.10346323058029738,
+      "high": -0.02707716107301188,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": -3.273666666666668,
+      "low": -5.96841666666667,
+      "high": -0.931916666666667,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -202.08125,
+      "low": -434.1925000000001,
+      "high": -26.81749999999996,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.8,
+      "low": -2.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.002879854605690091,
+      "low": -0.007544957035026045,
+      "high": 0.004666727556588213,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 12.292749999999998,
+      "low": 5.386291666666666,
+      "high": 19.035958333333333,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 661.3912499999999,
+      "low": 240.80624999999992,
+      "high": 1081.9762500000002,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -1.2,
+      "low": -2.4,
+      "high": 0.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.7702805982305068,
+      "low": 0.676412550544454,
+      "high": 0.8497973918540905,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 2.957374999999999,
+      "low": -5.8933333333333335,
+      "high": 11.18383333333333,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 190.0824999999999,
+      "low": -338.7025000000001,
+      "high": 708.8074999999998,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -1.2,
+      "low": -4.2,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.2297194017694933,
+      "low": -0.3235874494555461,
+      "high": -0.15020260814590944,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -0.48654166666666754,
+      "low": -5.553708333333335,
+      "high": 4.939708333333331,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -49.05750000000002,
+      "low": -246.6812500000001,
+      "high": 169.58875000000006,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -0.6,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.024513546209032278,
+      "low": -0.044210604409331514,
+      "high": -0.0051819771423828875,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": -2.5123750000000005,
+      "low": -5.879916666666668,
+      "high": 0.8551666666666662,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -154.7337500000001,
+      "low": -364.97000000000014,
+      "high": 41.74874999999995,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.019297362988526356,
+      "low": -0.024943693394422463,
+      "high": -0.013435736327877956,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -2.1687916666666682,
+      "low": -6.862958333333336,
+      "high": 2.323625,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -124.43125000000005,
+      "low": -468.67750000000007,
+      "high": 142.07374999999996,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -1.8,
+      "low": -4.6,
+      "high": 0.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.05390208264796805,
+      "low": -0.09851146021306001,
+      "high": -0.009292705082876097,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - fixed_temporal_weight",
+    "heldout_post_return_difference": {
+      "mean": -2.5057916666666666,
+      "low": -7.001375000000001,
+      "high": 0.3264583333333332,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -181.30625000000003,
+      "low": -456.47125000000005,
+      "high": -21.843749999999954,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.8,
+      "low": -2.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.004025791678514334,
+      "low": -0.011894999232920145,
+      "high": 0.005096810302648147,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - ippo",
+    "heldout_post_return_difference": {
+      "mean": 11.3475,
+      "low": 4.5754166666666665,
+      "high": 18.340916666666665,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 629.9300000000001,
+      "low": 212.58499999999995,
+      "high": 1047.275,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -1.2,
+      "low": -2.4,
+      "high": 0.2,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": 0.7645023614670203,
+      "low": 0.6745273070129174,
+      "high": 0.8421343809566902,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - networked_ppo",
+    "heldout_post_return_difference": {
+      "mean": 0.24299999999999927,
+      "low": -8.105583333333334,
+      "high": 10.237499999999999,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": 59.15249999999996,
+      "low": -408.20875000000007,
+      "high": 612.1075,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -1.2,
+      "low": -4.2,
+      "high": 0.6,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.23549763853297961,
+      "low": -0.32547269298708253,
+      "high": -0.1578656190433097,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_reward_prediction",
+    "heldout_post_return_difference": {
+      "mean": -1.954708333333334,
+      "low": -6.340125000000001,
+      "high": 2.4307083333333335,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -92.98499999999999,
+      "low": -272.82375,
+      "high": 119.32875000000008,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -0.2,
+      "low": -0.6,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.028174948350024966,
+      "low": -0.05635697780550157,
+      "high": -0.0005826984173486593,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - no_temporal_regularization",
+    "heldout_post_return_difference": {
+      "mean": -1.3359583333333342,
+      "low": -5.531500000000002,
+      "high": 2.6706666666666656,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -102.74625000000006,
+      "low": -363.3200000000001,
+      "high": 117.16624999999999,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.029421075722637125,
+      "low": -0.0446086366232229,
+      "high": -0.014233514822051352,
+      "n": 5
+    }
+  },
+  {
+    "environment": "consensus",
+    "topology": "scale_free",
+    "regime": "transient_reward",
+    "comparison": "adaptive - temporal",
+    "heldout_post_return_difference": {
+      "mean": -4.450125000000001,
+      "low": -10.103458333333332,
+      "high": 0.7048750000000006,
+      "n": 5
+    },
+    "heldout_post_area_difference": {
+      "mean": -217.51125000000002,
+      "low": -568.96875,
+      "high": 30.900000000000016,
+      "n": 5
+    },
+    "recovery_latency_difference": {
+      "mean": -1.8,
+      "low": -4.6,
+      "high": 0.4,
+      "n": 5
+    },
+    "communication_cost_difference": {
+      "mean": -0.05749744351445023,
+      "low": -0.09476958392643733,
+      "high": -0.020225303102463132,
+      "n": 5
+    }
+  }
+]

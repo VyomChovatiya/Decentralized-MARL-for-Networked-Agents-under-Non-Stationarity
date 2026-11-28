@@ -27,10 +27,15 @@ class DecentralizedMLPActor(nn.Module):
         logits = self.net(obs)
         return Categorical(logits=logits)
 
-    def get_action(self, obs: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        """Sample action and return (action, log_prob)"""
+    def get_action(
+        self, obs: torch.Tensor, deterministic: bool = False
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Sample (or take greedy argmax if deterministic) action and return (action, log_prob)"""
         dist = self(obs)
-        action = dist.sample()
+        if deterministic:
+            action = dist.logits.argmax(dim=-1)
+        else:
+            action = dist.sample()
         log_prob = dist.log_prob(action)
         return action, log_prob
 

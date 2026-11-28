@@ -1,0 +1,212 @@
+[
+  {
+    "file": "priority2_no_shock/ippo/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 3.428368366073021
+  },
+  {
+    "file": "priority2_no_shock/networked_ppo/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 4.0464365971107545
+  },
+  {
+    "file": "priority2_no_shock/bayesg/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 3.5658946724757317
+  },
+  {
+    "file": "priority3_random_shock/ippo/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 4.852768987744911
+  },
+  {
+    "file": "priority3_random_shock/networked_ppo/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 4.789556676603225
+  },
+  {
+    "file": "priority3_random_shock/bayesg/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 4.5150775815944355
+  },
+  {
+    "file": "priority3_hub_vs_periphery/netppo_hub_shock/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 5.013175367525287
+  },
+  {
+    "file": "priority3_hub_vs_periphery/netppo_boundary_shock/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 4.917646309460114
+  },
+  {
+    "file": "priority3_hub_vs_periphery/bayesg_hub_shock/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 4.380183953731305
+  },
+  {
+    "file": "priority3_hub_vs_periphery/bayesg_boundary_shock/learning_curve.png",
+    "saved_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "regenerated_dimensions": [
+      735,
+      1335,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": 4.145124206986165
+  },
+  {
+    "file": "priority2_no_shock/no_shock_comparison.png",
+    "saved_dimensions": [
+      971,
+      1781,
+      4
+    ],
+    "regenerated_dimensions": [
+      972,
+      1782,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": null
+  },
+  {
+    "file": "priority3_random_shock/shock_comparison.png",
+    "saved_dimensions": [
+      971,
+      1781,
+      4
+    ],
+    "regenerated_dimensions": [
+      972,
+      1782,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": null
+  },
+  {
+    "file": "priority3_hub_vs_periphery/hub_vs_periphery.png",
+    "saved_dimensions": [
+      917,
+      2501,
+      4
+    ],
+    "regenerated_dimensions": [
+      918,
+      2502,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": null
+  },
+  {
+    "file": "priority4_edge_pruning/bayesg_edge_pruning.png",
+    "saved_dimensions": [
+      1871,
+      2317,
+      4
+    ],
+    "regenerated_dimensions": [
+      1872,
+      2317,
+      4
+    ],
+    "pixels_identical": false,
+    "mean_abs_pixel_difference": null
+  }
+]

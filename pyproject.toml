@@ -33,3 +33,12 @@ dev = [
     "isort>=5.12.0",
     "flake8>=6.0.0",
 ]
+cognac = [
+    "cognac",
+    "imageio>=2.37",
+]
+demo = [
+    "pillow>=10.0",
+    "jupyter",
+    "nbformat",
+]

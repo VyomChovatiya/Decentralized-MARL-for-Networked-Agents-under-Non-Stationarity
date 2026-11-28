@@ -1,0 +1,38 @@
+{
+  "25": {
+    "networked_ppo": {
+      "wall_time_sec": 15.218,
+      "peak_vram_mb": 18.81,
+      "param_count": 25539
+    },
+    "bayesg_temporal": {
+      "wall_time_sec": 2.086,
+      "peak_vram_mb": 47.52,
+      "param_count": 58695
+    }
+  },
+  "50": {
+    "networked_ppo": {
+      "wall_time_sec": 0.326,
+      "peak_vram_mb": 20.26,
+      "param_count": 25539
+    },
+    "bayesg_temporal": {
+      "wall_time_sec": 0.781,
+      "peak_vram_mb": 130.59,
+      "param_count": 58695
+    }
+  },
+  "100": {
+    "networked_ppo": {
+      "wall_time_sec": 0.382,
+      "peak_vram_mb": 23.74,
+      "param_count": 25539
+    },
+    "bayesg_temporal": {
+      "wall_time_sec": 1.135,
+      "peak_vram_mb": 436.25,
+      "param_count": 58695
+    }
+  }
+}

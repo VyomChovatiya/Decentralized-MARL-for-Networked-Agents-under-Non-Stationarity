@@ -1,0 +1,30 @@
+# Study 2: Competing Robust & Adaptive Baselines Configuration
+seed: 42
+device: "auto"
+
+env:
+  name: "consensus"
+  topology: "scale_free"
+  num_agents: 12
+  max_steps: 30
+
+algorithm:
+  name: "median_gnn"
+  hidden_dim: 64
+  k_hops: 2
+
+train:
+  total_episodes: 110
+  lr: 0.0008
+  gamma: 0.98
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  epochs: 4
+
+shock:
+  step: 50
+  fraction: 0.25
+  selection_mode: "hubs"
+  regime: "transient"
+  end_step: 80
+  behavior: "adversarial"

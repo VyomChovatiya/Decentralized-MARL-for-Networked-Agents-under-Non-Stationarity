@@ -1,0 +1,23 @@
+{
+  "env_name": "consensus",
+  "topology": "ring",
+  "num_agents": 10,
+  "algorithm": "bayesg_adaptive",
+  "seed": 42,
+  "total_episodes": 20,
+  "max_steps": 15,
+  "shock_step": 8,
+  "shock_end_step": 14,
+  "shock_fraction": 0.3,
+  "reward_strength": 1.0,
+  "shock_regime": "reward_redistribution",
+  "selection_mode": "random",
+  "record_trajectory": true,
+  "eval_interval": 5,
+  "eval_episodes": 4,
+  "hidden_dim": 32,
+  "k_hops": 1,
+  "epochs": 4,
+  "device": "cpu",
+  "verbose": false
+}

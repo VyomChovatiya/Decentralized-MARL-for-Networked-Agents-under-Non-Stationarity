@@ -1,0 +1,30 @@
+seed: 42
+device: cpu
+env:
+  name: consensus
+  topology: ring
+  num_agents: 10
+  max_steps: 30
+algorithm:
+  name: bayesg_adaptive
+  hidden_dim: 64
+  k_hops: 1
+  adaptive_options:
+    reward_coef: 0.5
+    temporal_coef: 0.05
+    adaptive_weighting: true
+train:
+  total_episodes: 100
+  lr: 0.001
+  gamma: 0.98
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  epochs: 4
+  eval_interval: 10
+  eval_episodes: 4
+shock:
+  step: 50
+  fraction: 0.3
+  regime: reward_redistribution
+  strength: 1.0
+  selection_mode: random

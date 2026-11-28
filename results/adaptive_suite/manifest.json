@@ -1,0 +1,17 @@
+{
+  "jobs": 560,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "episodes": 100,
+  "max_steps": 30,
+  "environments": [
+    "consensus",
+    "cognac_sysadmin"
+  ],
+  "skipped": []
+}

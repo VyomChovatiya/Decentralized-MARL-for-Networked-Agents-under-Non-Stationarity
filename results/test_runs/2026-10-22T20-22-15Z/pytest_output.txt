@@ -1,0 +1,69 @@
+Started UTC: 2026-10-22T20:22:15.318514+00:00
+Working directory: /run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity
+Command: /run/media/goldfinger/DevDrive/Projects/RL/.venv/bin/python -m pytest -vv -rA --durations=10 --color=no --junitxml=/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity/results/test_runs/2026-10-22T20-22-15Z/junit.xml --basetemp=/tmp/marl_pytest_2026-10-22T20-22-15Z
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.1.1, pluggy-1.6.0 -- /run/media/goldfinger/DevDrive/Projects/RL/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity
+configfile: pyproject.toml
+collecting ... collected 19 items
+
+tests/test_env.py::test_env_reset_and_step PASSED                        [  5%]
+tests/test_graphs.py::test_graph_generation[5-ring] PASSED               [ 10%]
+tests/test_graphs.py::test_graph_generation[5-grid] PASSED               [ 15%]
+tests/test_graphs.py::test_graph_generation[5-erdos_renyi] PASSED        [ 21%]
+tests/test_graphs.py::test_graph_generation[5-scale_free] PASSED         [ 26%]
+tests/test_graphs.py::test_graph_generation[10-ring] PASSED              [ 31%]
+tests/test_graphs.py::test_graph_generation[10-grid] PASSED              [ 36%]
+tests/test_graphs.py::test_graph_generation[10-erdos_renyi] PASSED       [ 42%]
+tests/test_graphs.py::test_graph_generation[10-scale_free] PASSED        [ 47%]
+tests/test_graphs.py::test_graph_generation[20-ring] PASSED              [ 52%]
+tests/test_graphs.py::test_graph_generation[20-grid] PASSED              [ 57%]
+tests/test_graphs.py::test_graph_generation[20-erdos_renyi] PASSED       [ 63%]
+tests/test_graphs.py::test_graph_generation[20-scale_free] PASSED        [ 68%]
+tests/test_graphs.py::test_adjacency_normalization PASSED                [ 73%]
+tests/test_graphs.py::test_metrics_computation PASSED                    [ 78%]
+tests/test_models.py::test_actor_critic_shapes PASSED                    [ 84%]
+tests/test_models.py::test_gnn_message_passing PASSED                    [ 89%]
+tests/test_models.py::test_bayes_ego_inference PASSED                    [ 94%]
+tests/test_models.py::test_all_three_trainers_update PASSED              [100%]
+
+==================================== PASSES ====================================
+- generated xml file: /run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity/results/test_runs/2026-10-22T20-22-15Z/junit.xml -
+============================= slowest 10 durations =============================
+0.86s call     tests/test_models.py::test_all_three_trainers_update
+0.02s call     tests/test_models.py::test_actor_critic_shapes
+0.00s call     tests/test_graphs.py::test_metrics_computation
+0.00s call     tests/test_env.py::test_env_reset_and_step
+0.00s call     tests/test_models.py::test_bayes_ego_inference
+0.00s call     tests/test_models.py::test_gnn_message_passing
+0.00s call     tests/test_graphs.py::test_adjacency_normalization
+0.00s call     tests/test_graphs.py::test_graph_generation[5-scale_free]
+0.00s teardown tests/test_models.py::test_all_three_trainers_update
+0.00s call     tests/test_graphs.py::test_graph_generation[5-ring]
+=========================== short test summary info ============================
+PASSED tests/test_env.py::test_env_reset_and_step
+PASSED tests/test_graphs.py::test_graph_generation[5-ring]
+PASSED tests/test_graphs.py::test_graph_generation[5-grid]
+PASSED tests/test_graphs.py::test_graph_generation[5-erdos_renyi]
+PASSED tests/test_graphs.py::test_graph_generation[5-scale_free]
+PASSED tests/test_graphs.py::test_graph_generation[10-ring]
+PASSED tests/test_graphs.py::test_graph_generation[10-grid]
+PASSED tests/test_graphs.py::test_graph_generation[10-erdos_renyi]
+PASSED tests/test_graphs.py::test_graph_generation[10-scale_free]
+PASSED tests/test_graphs.py::test_graph_generation[20-ring]
+PASSED tests/test_graphs.py::test_graph_generation[20-grid]
+PASSED tests/test_graphs.py::test_graph_generation[20-erdos_renyi]
+PASSED tests/test_graphs.py::test_graph_generation[20-scale_free]
+PASSED tests/test_graphs.py::test_adjacency_normalization
+PASSED tests/test_graphs.py::test_metrics_computation
+PASSED tests/test_models.py::test_actor_critic_shapes
+PASSED tests/test_models.py::test_gnn_message_passing
+PASSED tests/test_models.py::test_bayes_ego_inference
+PASSED tests/test_models.py::test_all_three_trainers_update
+============================== 19 passed in 2.45s ==============================
+
+Process exit code: 0
+Elapsed wall seconds: 3.345907
+Finished UTC: 2026-10-22T20:22:18.682589+00:00

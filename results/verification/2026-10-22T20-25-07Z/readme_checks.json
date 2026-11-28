@@ -1,0 +1,386 @@
+[
+  {
+    "group": "priority2_no_shock",
+    "label": "ippo",
+    "metric": "mean_return",
+    "readme": -5.61,
+    "saved": -5.61,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "ippo",
+    "metric": "max_return",
+    "readme": 9.93,
+    "saved": 9.93,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "ippo",
+    "metric": "convergence_episode",
+    "readme": 41.0,
+    "saved": 41,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "ippo",
+    "metric": "avg_communication_cost",
+    "readme": 0.0,
+    "saved": 0.0,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "networked_ppo",
+    "metric": "mean_return",
+    "readme": 1.1,
+    "saved": 1.1,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "networked_ppo",
+    "metric": "max_return",
+    "readme": 13.14,
+    "saved": 13.14,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "networked_ppo",
+    "metric": "convergence_episode",
+    "readme": 65.0,
+    "saved": 65,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "networked_ppo",
+    "metric": "avg_communication_cost",
+    "readme": 1.0,
+    "saved": 1.0,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "bayesg",
+    "metric": "mean_return",
+    "readme": 5.57,
+    "saved": 5.57,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "bayesg",
+    "metric": "max_return",
+    "readme": 14.78,
+    "saved": 14.78,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "bayesg",
+    "metric": "convergence_episode",
+    "readme": 36.0,
+    "saved": 36,
+    "matches": true
+  },
+  {
+    "group": "priority2_no_shock",
+    "label": "bayesg",
+    "metric": "avg_communication_cost",
+    "readme": 0.9,
+    "saved": 0.9,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "ippo",
+    "metric": "mean_return",
+    "readme": -3.52,
+    "saved": -3.52,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "ippo",
+    "metric": "instability_index",
+    "readme": 19.42,
+    "saved": 19.42,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "ippo",
+    "metric": "adaptation_latency",
+    "readme": 3.0,
+    "saved": 3,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "ippo",
+    "metric": "avg_communication_cost",
+    "readme": 0.0,
+    "saved": 0.0,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "networked_ppo",
+    "metric": "mean_return",
+    "readme": -4.83,
+    "saved": -4.83,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "networked_ppo",
+    "metric": "instability_index",
+    "readme": 25.69,
+    "saved": 25.69,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "networked_ppo",
+    "metric": "adaptation_latency",
+    "readme": 22.0,
+    "saved": 22,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "networked_ppo",
+    "metric": "avg_communication_cost",
+    "readme": 1.0,
+    "saved": 1.0,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "bayesg",
+    "metric": "mean_return",
+    "readme": 5.08,
+    "saved": 5.08,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "bayesg",
+    "metric": "instability_index",
+    "readme": 8.89,
+    "saved": 8.89,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "bayesg",
+    "metric": "adaptation_latency",
+    "readme": 3.0,
+    "saved": 3,
+    "matches": true
+  },
+  {
+    "group": "priority3_random_shock",
+    "label": "bayesg",
+    "metric": "avg_communication_cost",
+    "readme": 0.75,
+    "saved": 0.75,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Hub Shock)",
+    "metric": "shocked_nodes",
+    "readme": [
+      0,
+      1,
+      4
+    ],
+    "saved": [
+      0,
+      1,
+      4
+    ],
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Hub Shock)",
+    "metric": "mean_return",
+    "readme": -11.74,
+    "saved": -11.74,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Hub Shock)",
+    "metric": "instability_index",
+    "readme": 30.74,
+    "saved": 30.74,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Hub Shock)",
+    "metric": "shock_drop",
+    "readme": 60.71,
+    "saved": 60.71,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Hub Shock)",
+    "metric": "adaptation_latency",
+    "readme": 20.0,
+    "saved": 20,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Boundary Shock)",
+    "metric": "shocked_nodes",
+    "readme": [
+      2,
+      7,
+      9
+    ],
+    "saved": [
+      2,
+      7,
+      9
+    ],
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Boundary Shock)",
+    "metric": "mean_return",
+    "readme": -6.75,
+    "saved": -6.75,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Boundary Shock)",
+    "metric": "instability_index",
+    "readme": 23.44,
+    "saved": 23.44,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Boundary Shock)",
+    "metric": "shock_drop",
+    "readme": 61.98,
+    "saved": 61.98,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "NetPPO (Boundary Shock)",
+    "metric": "adaptation_latency",
+    "readme": 4.0,
+    "saved": 4,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Hub Shock)",
+    "metric": "shocked_nodes",
+    "readme": [
+      0,
+      1,
+      4
+    ],
+    "saved": [
+      0,
+      1,
+      4
+    ],
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Hub Shock)",
+    "metric": "mean_return",
+    "readme": 0.33,
+    "saved": 0.33,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Hub Shock)",
+    "metric": "instability_index",
+    "readme": 15.62,
+    "saved": 15.62,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Hub Shock)",
+    "metric": "shock_drop",
+    "readme": 25.82,
+    "saved": 25.82,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Hub Shock)",
+    "metric": "adaptation_latency",
+    "readme": 3.0,
+    "saved": 3,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Boundary Shock)",
+    "metric": "shocked_nodes",
+    "readme": [
+      2,
+      7,
+      9
+    ],
+    "saved": [
+      2,
+      7,
+      9
+    ],
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Boundary Shock)",
+    "metric": "mean_return",
+    "readme": 4.32,
+    "saved": 4.32,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Boundary Shock)",
+    "metric": "instability_index",
+    "readme": 11.99,
+    "saved": 11.99,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Boundary Shock)",
+    "metric": "shock_drop",
+    "readme": 17.29,
+    "saved": 17.29,
+    "matches": true
+  },
+  {
+    "group": "priority3_hub_vs_periphery",
+    "label": "BayesG (Boundary Shock)",
+    "metric": "adaptation_latency",
+    "readme": 3.0,
+    "saved": 3,
+    "matches": true
+  }
+]

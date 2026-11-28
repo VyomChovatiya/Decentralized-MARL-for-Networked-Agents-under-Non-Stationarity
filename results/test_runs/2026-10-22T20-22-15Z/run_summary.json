@@ -1,0 +1,191 @@
+{
+  "command": [
+    "/run/media/goldfinger/DevDrive/Projects/RL/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-vv",
+    "-rA",
+    "--durations=10",
+    "--color=no",
+    "--junitxml=/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity/results/test_runs/2026-10-22T20-22-15Z/junit.xml",
+    "--basetemp=/tmp/marl_pytest_2026-10-22T20-22-15Z"
+  ],
+  "working_directory": "/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity",
+  "started_at_utc": "2026-10-22T20:22:15.318514+00:00",
+  "started_at_local": "2026-10-23T01:52:15.318514+05:30",
+  "finished_at_utc": "2026-10-22T20:22:18.682589+00:00",
+  "wall_seconds": 3.3459074399997917,
+  "exit_code": 0,
+  "python_executable": "/run/media/goldfinger/DevDrive/Projects/RL/.venv/bin/python",
+  "python_version": "3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]",
+  "platform": "Linux-7.2.11-1-cachyos-x86_64-with-glibc2.44",
+  "source_module": "/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity/src/__init__.py",
+  "git_commit": "8bad81cba0088eae29f3cc3830872248acad4a45",
+  "git_status_before_run": "?? docs/\n",
+  "package_versions": {
+    "torch": "2.14.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "networkx": "3.6.1",
+    "pytest": "9.1.1",
+    "gymnasium": "1.3.0",
+    "pettingzoo": "1.27.0",
+    "pyyaml": "6.0.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tensorboard": "2.21.0",
+    "tqdm": "4.70.1"
+  },
+  "source_sha256": {
+    "src/__init__.py": "aba8db80847c0c7662298e811224f67588ea8ad769011a7f5ca6e8748036d1ce",
+    "src/algorithms/__init__.py": "fd5434e03ee02b70496ea48f75370e1e42a68f0d1cc17244934baa0748e3128e",
+    "src/algorithms/bayesg.py": "067be1e71b1de95884ba8fcc3062633d2f3defe64692fb5c007356b3b4f64025",
+    "src/algorithms/ippo.py": "ace3f77196c79f06ce7c9fcd6be6c2eeab5f7afa8209de91a777be5af7fc3d1b",
+    "src/algorithms/networked_ppo.py": "14f2099a7116e6d476de5b63056e7338ad31ae876751007f707470e05bac814c",
+    "src/environments/__init__.py": "ffac7838967157ebeaeea60d3ddc7f465e3df4792fd60f97fe0f774ec9e73117",
+    "src/environments/cognac_wrapper.py": "d630ab3cd98ad5da86ab046fdb1cee686290aa815beba43caccda6fb46ce11f7",
+    "src/environments/graphs.py": "5d9013f06cc5c6872c6c9a8e3bf77e815f1f39d9950043eb921530529edbf288",
+    "src/environments/toy_consensus.py": "4023c7364ed8d76e86afd24a5edf306136d0bf5391d28ded19983b0c2470a651",
+    "src/evaluation/__init__.py": "ed1eb061f147dbc6f54d09f4e551697ddd2b1084cb98a2ee6d7d7e249c16d343",
+    "src/evaluation/generate_project_guide_pdf.py": "b8811b9fe649646e5174fa78683c04271dafbf80f8ffac91209b0c9720c915d8",
+    "src/evaluation/metrics.py": "f69a97896d992088bde7a8f5bee1f529e8c0afae522f1d644afe4956d74848f1",
+    "src/evaluation/plot_results.py": "75faad772ecb9eb2167801aff97a5c25bab6130d8732f8dedbbc0137e805d038",
+    "src/evaluation/plot_topologies.py": "dcf8f80b241652ef50c8e1042aff0e413cdca2eaf199fc8395d84ac6bbefcce0",
+    "src/experiments/__init__.py": "1bc715644871f8530d4b73584e135ab6039eacc317823825d45db2b90a29bea4",
+    "src/experiments/run_experiment.py": "d632731a7b7cfe3030d1947eaa0e3be43a83fcd6539e17ed3ef79568f2d7c534",
+    "src/experiments/run_priority_suite.py": "22658d2957fda602ac14851b9f073fc406d28c5f2c055b12aca18a3ed0527aaf",
+    "src/experiments/shock_protocol.py": "77e74c13e40fcca3bc78ea3068c76819bca4adcef79f3f850bbfa851a73ebb2c",
+    "src/models/__init__.py": "e6d86a79ec93e085fb909002365b4096075b55b6fd032929204d014816861e0a",
+    "src/models/actors.py": "cbfb4b3ca7e7872e94be43d27d1e8d68ceb0c31842955a229ce57e92905d46a3",
+    "src/models/bayes_ego.py": "086640f9e4fd21549d0775377a89d27af26940c4548c9d333bc2490231a9d388",
+    "src/models/critics.py": "52befd22bc7ef232686f22688b09fbcdc28f361ee6a0a94dd9168b8be1e02945",
+    "src/models/gnn_comm.py": "6d32daa304bac254e7109160576178257eca6dbc4edc4130125ded40ef9edc2b",
+    "tests/__init__.py": "8cd22bb5923229d5016e6cfa6deaafb8782f95dacfd9449f34f9e34dd835252f",
+    "tests/test_env.py": "6e249d8bb1d4c29985e4483900c3f2fefc66e7c18dc2d45c7291a91338991513",
+    "tests/test_graphs.py": "13b0c16e077c3e0424915ffbb5f9c2fd5cda7dc42946e6967e6897d91bdb802e",
+    "tests/test_models.py": "f6b00ada9e7a2a772e4fa7b0f0acf49eebade4349f3899d60bd1924c444bad20"
+  },
+  "scope": "One complete pytest discovery run over the current repository. No benchmark training suite was run.",
+  "counts": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "test_env_reset_and_step",
+      "classname": "tests.test_env",
+      "seconds": 0.003,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[5-ring]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.001,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[5-grid]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.001,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[5-erdos_renyi]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[5-scale_free]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.001,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[10-ring]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[10-grid]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[10-erdos_renyi]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[10-scale_free]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[20-ring]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[20-grid]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[20-erdos_renyi]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_graph_generation[20-scale_free]",
+      "classname": "tests.test_graphs",
+      "seconds": 0.0,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_adjacency_normalization",
+      "classname": "tests.test_graphs",
+      "seconds": 0.001,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_metrics_computation",
+      "classname": "tests.test_graphs",
+      "seconds": 0.004,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_actor_critic_shapes",
+      "classname": "tests.test_models",
+      "seconds": 0.022,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_gnn_message_passing",
+      "classname": "tests.test_models",
+      "seconds": 0.002,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_bayes_ego_inference",
+      "classname": "tests.test_models",
+      "seconds": 0.002,
+      "outcome": "passed"
+    },
+    {
+      "name": "test_all_three_trainers_update",
+      "classname": "tests.test_models",
+      "seconds": 0.863,
+      "outcome": "passed"
+    }
+  ]
+}

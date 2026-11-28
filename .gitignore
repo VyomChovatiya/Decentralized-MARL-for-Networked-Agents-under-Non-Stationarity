@@ -80,3 +80,5 @@ papers/
 scratch/
 tmp/
 temp/
+.chart-data-*/
+.~lock.*#

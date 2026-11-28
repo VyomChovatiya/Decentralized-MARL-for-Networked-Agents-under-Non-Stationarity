@@ -1,0 +1,43 @@
+Command: /run/media/goldfinger/DevDrive/Projects/RL/.venv/bin/python -u -c 'import os, sys; sys.path.insert(0, '"'"'/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity'"'"'); os.chdir('"'"'/run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity/results/verification/2026-10-22T20-25-07Z'"'"'); from src.experiments.run_priority_suite import main; main()'
+
+======================================================================
+[SUITE] Running Full Priority 1-4 Experimental Suite (Device: cpu, XPU Verified: cpu)
+======================================================================
+
+>>> [Priority 2] Running Unshocked Baseline (IPPO vs Networked-PPO vs BayesG)...
+Plot saved to: results/priority2_no_shock/ippo/learning_curve.png
+   [P2 - IPPO         ] Mean Return: -10.06 | Max Return:   7.87 | Conv. Ep:  73 | Comm Cost: 0.00
+Plot saved to: results/priority2_no_shock/networked_ppo/learning_curve.png
+   [P2 - NETWORKED_PPO] Mean Return:   3.54 | Max Return:  14.25 | Conv. Ep:  22 | Comm Cost: 1.00
+Plot saved to: results/priority2_no_shock/bayesg/learning_curve.png
+   [P2 - BAYESG       ] Mean Return:   0.58 | Max Return:  15.23 | Conv. Ep:  35 | Comm Cost: 0.93
+Multi-algorithm plot saved to: results/priority2_no_shock/no_shock_comparison.png
+
+>>> [Priority 3A] Running Non-Stationarity Shock Benchmark (t_c = 50)...
+Plot saved to: results/priority3_random_shock/ippo/learning_curve.png
+   [P3A - IPPO         ] Mean Return:  -8.39 | Instability: 28.67 | Adapt Latency:  4 eps | Comm Cost: 0.00
+Plot saved to: results/priority3_random_shock/networked_ppo/learning_curve.png
+   [P3A - NETWORKED_PPO] Mean Return:  -2.07 | Instability: 17.19 | Adapt Latency: 31 eps | Comm Cost: 1.00
+Plot saved to: results/priority3_random_shock/bayesg/learning_curve.png
+   [P3A - BAYESG       ] Mean Return:  -0.56 | Instability: 11.41 | Adapt Latency:  9 eps | Comm Cost: 0.75
+Multi-algorithm plot saved to: results/priority3_random_shock/shock_comparison.png
+
+>>> [Priority 3B] Running Scale-Free Hub vs. Periphery Shock Study (N=12)...
+Plot saved to: results/priority3_hub_vs_periphery/netppo_hub_shock/learning_curve.png
+   [P3B - NetPPO (Hub Shock)     ] Shocked Nodes: [0, 1, 4] | Mean Return:  -6.60 | Instability: 28.82 | Shock Drop: 62.18 | Adapt Latency: 15 eps
+Plot saved to: results/priority3_hub_vs_periphery/netppo_boundary_shock/learning_curve.png
+   [P3B - NetPPO (Boundary Shock)] Shocked Nodes: [2, 7, 9] | Mean Return:  -6.48 | Instability: 25.87 | Shock Drop: 62.23 | Adapt Latency:  4 eps
+Plot saved to: results/priority3_hub_vs_periphery/bayesg_hub_shock/learning_curve.png
+   [P3B - BayesG (Hub Shock)     ] Shocked Nodes: [0, 1, 4] | Mean Return:   1.67 | Instability: 16.43 | Shock Drop: 41.62 | Adapt Latency:  4 eps
+Plot saved to: results/priority3_hub_vs_periphery/bayesg_boundary_shock/learning_curve.png
+   [P3B - BayesG (Boundary Shock)] Shocked Nodes: [2, 7, 9] | Mean Return:   5.91 | Instability: 10.49 | Shock Drop: 18.00 | Adapt Latency:  3 eps
+Hub vs Periphery plot saved to: results/priority3_hub_vs_periphery/hub_vs_periphery.png
+
+>>> [Priority 4] Generating BayesG Edge Pruning Heatmap & Graph Visualization...
+   [P4 - Edge Weights to Shocked Hubs [0, 1, 4]] Pre-Shock: 0.911 -> Post-Shock: 0.291
+   [P4 - Edge Weights between Healthy Nodes] Pre-Shock: 0.916 -> Post-Shock: 0.900
+BayesG edge pruning visualization saved to: results/priority4_edge_pruning/bayesg_edge_pruning.png
+
+======================================================================
+[COMPLETE] All Priorities 1-4 Finished Successfully!
+======================================================================

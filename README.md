@@ -1,10 +1,16 @@
 # Decentralized MARL for Networked Agents under Non-Stationarity
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue.svg)](https://www.python.org/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![Benchmark: COGNAC](https://img.shields.io/badge/Benchmark-COGNAC%20(NeurIPS%202025)-green.svg)](https://github.com/yojul/cognac-benchmark-example)
 [![Algorithm: BayesG](https://img.shields.io/badge/Algorithm-BayesG%20(NeurIPS%202025)-purple.svg)](https://arxiv.org/abs/2509.16606)
 
 > **RL Research Project** studying how decentralized reinforcement learning agents situated on networked topologies coordinate when neighboring agents update or switch policies concurrently during training.
+
+## Adaptive research extension
+
+Run `.venv/bin/python -m src.demo.server` and open [the local research lab](http://127.0.0.1:8765) to launch experiments, switch existing environments and replay actual agent steps. The experimental `bayesg_adaptive` objective adds causal action/reward prediction and change-weighted temporal regularization. `reward_redistribution` applies zero-sum transfers within a selected subset while leaving the base cooperative task intact.
+
+See [equations, each idea and why, APIs, ablations and limitations](docs/ADAPTIVE_RESEARCH.md), [example configuration](configs/adaptive_reward.yaml), and [matched-seed benchmark results](results/adaptive_suite/REPORT.md). Historical tables below describe earlier implementations, not the corrected or adaptive variants.
 
 ---
 
@@ -46,57 +52,62 @@ To ensure zero merge conflicts and seamless parallel progress, responsibilities 
 ├── configs/                  # Experiment configuration files (YAML)
 │   ├── default.yaml          # Base hyperparameters
 │   ├── smoke_test.yaml       # Quick 5-node verification test
+│   ├── ablation_bayesg.yaml  # BayesG ablation config
+│   ├── robust_baselines.yaml # Byzantine & attention baseline config
+│   ├── cognac_sysadmin.yaml  # Official COGNAC SysAdmin config
 │   └── scaling_sweep.yaml    # Sweeps across N in {5, 10, 25, 50, 100}
-├── papers/                   # Foundational research papers
-│   ├── BayesG_NeurIPS_2025.pdf
-│   ├── COGNAC_NeurIPS_2025.pdf
-│   ├── Adaptive_Partner_Modeling_2024.pdf
-│   ├── Distributed_Entropy_Policy_Consensus_2024.pdf
-│   └── Open_Ad_Hoc_Teamwork_CIAO_ICML_2024.pdf
-├── notebooks/                # Interactive tutorials for team learning
-│   └── 01_team_quickstart.ipynb
+├── notebooks/                # Interactive tutorials & capstone demo
+│   ├── 01_team_quickstart.ipynb
+│   └── 02_interactive_marl_demo.ipynb
 ├── src/
-│   ├── environments/         # Track 1: Graph generation & COGNAC wrappers
-│   │   ├── graphs.py         # Ring, Grid, ER, Scale-Free generators
-│   │   ├── cognac_wrapper.py # PettingZoo COGNAC environment wrapper
-│   │   └── toy_consensus.py  # Lightweight standalone consensus environment
-│   ├── models/               # Track 2: Neural network architectures
-│   │   ├── actors.py         # Decentralized policy networks
+│   ├── environments/         # Track 1/4: Graph generation & COGNAC adapters
+│   │   ├── graphs.py         # 7 topologies + post-quarantine spectral metrics
+│   │   ├── cognac_wrapper.py # Official COGNAC SysAdmin, Consensus, Firefighting, Flow adapters
+│   │   └── toy_consensus.py  # Lightweight standalone target-consensus environment
+│   ├── models/               # Track 2/3: Neural architectures & communication layers
+│   │   ├── actors.py         # Decentralized policy networks (stochastic + deterministic eval)
 │   │   ├── critics.py        # Value function networks
-│   │   ├── gnn_comm.py       # k-hop GNN message passing
-│   │   └── bayes_ego.py      # BayesG latent ego-graph variational inference
-│   ├── algorithms/           # Track 2: MARL algorithms
-│   │   ├── ippo.py           # Independent PPO baseline
-│   │   ├── networked_ppo.py  # Static GNN communication PPO
-│   │   └── bayesg.py         # BayesG algorithm with ELBO loss
-│   ├── experiments/          # Track 3: Experiment runner & shock protocol
-│   │   ├── shock_protocol.py # Policy switch (t_c) controller
-│   │   └── run_experiment.py # YAML-driven experiment entrypoint
-│   └── evaluation/           # Track 3: Metrics & plotting
-│       ├── metrics.py        # Instability index, adaptation speed, comm cost
-│       └── plot_results.py   # Publication-ready plots (learning curves, radars)
-├── tests/                    # Unit tests for quick verification
-│   ├── test_graphs.py
-│   └── test_models.py
-├── Project Topic             # Original course topic specification
-├── ROADMAP.md                # 8-week team curriculum & weekly milestones
-├── pyproject.toml
-└── requirements.txt
+│   │   ├── gnn_comm.py       # k-hop GNN (mean, Byzantine median & trimmed-mean aggregators)
+│   │   ├── gat_comm.py       # Multi-head GATv2 attention communication layer
+│   │   └── bayes_ego.py      # BayesG ablations (heuristic, pure ELBO, Temporal BayesG)
+│   ├── algorithms/           # Track 2/3: 12 MARL trainers
+│   │   ├── base.py           # Shared rollout buffer & truncation-aware GAE
+│   │   ├── ippo.py           # Independent shared PPO (0-hop)
+│   │   ├── networked_ppo.py  # Static/dynamic k-hop GNN PPO
+│   │   ├── bayesg.py         # BayesG variants (legacy, heuristic, pure_elbo, temporal)
+│   │   ├── gat_ppo.py        # Multi-head GAT-PPO (MAGIC/DGN style)
+│   │   ├── robust_gnn_ppo.py # Byzantine Median-GNN & Trimmed-Mean-GNN PPO
+│   │   ├── gib_ppo.py        # Variational Graph Information Bottleneck PPO
+│   │   └── gossip_ppo.py     # Non-shared Independent PPO & DER-AC-style Gossip-PPO
+│   ├── experiments/          # Track 3: Runners & 6-regime shock engine
+│   │   ├── shock_protocol.py # sensor_spoofing, stealthy_action, transient, migrating, contagious, churn
+│   │   ├── run_experiment.py # Config/CLI runner with held-out eval & provenance
+│   │   ├── run_priority_suite.py
+│   │   └── run_benchmark_suite.py # Parallel multi-seed Studies 1–4 + demo generator
+│   └── evaluation/           # Track 3: Statistics, plotting & animated demos
+│       ├── metrics.py        # 1-based shock alignment, sustained recovery, IQM, 95% CIs, Mann-Whitney
+│       ├── plot_results.py   # Multi-seed CI curves, ablation bars, regime heatmaps, spectral panels
+│       ├── plot_topologies.py
+│       └── visualize_demo.py # Animated shockwave GIFs & offline interactive HTML explorer
+├── tests/                    # 55 unit & integration tests
+└── results/
+    ├── expanded_suite/       # 5-seed statistical benchmarks & figures
+    └── demo/                 # Animated GIFs & interactive_shock_explorer.html
 ```
 
 ---
 
 ## ⚡ Quickstart & Installation
 
-### Option A: Using `uv` (Recommended — Fast & Isolated)
+### Option A: Using `uv` (Recommended — Python 3.12 + CUDA + Official COGNAC)
 ```bash
-# 1. Install uv (standalone userspace installer, no root required)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 2. Create Python 3.11 environment and install dependencies
-uv venv --python 3.11 .venv
+# 1. Create Python 3.12 environment (required by official cognac >= 3.12)
+uv venv --python 3.12 .venv
 source .venv/bin/activate
-uv pip install -e .
+
+# 2. Install CUDA PyTorch (example for CUDA 12.8 / RTX 50-series) and project deps
+uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+uv pip install -e ".[dev,cognac,demo]"
 ```
 
 ### Option B: Using standard `pip`
@@ -152,7 +163,81 @@ python src/evaluation/plot_results.py --logdir runs/
 
 ---
 
-## 🔬 Experimental Suite & Empirical Results (Priorities 1–4)
+## 🚀 Expanded Multi-Seed Statistical Benchmarks (5 Seeds, IQM & 95% Bootstrap CIs)
+
+To move beyond single-seed prototype runs, the expanded suite evaluates **12 algorithms**, **7 controlled topologies**, **6 decoupled shock regimes**, and **5 official COGNAC PettingZoo environments** across **5 random seeds (`42–46`)** with corrected 1-based shock alignment, timeout GAE bootstrapping, operational-agent PPO masking, IQM, bootstrapped 95% confidence intervals, and Mann-Whitney U tests.
+
+Run all 55 tests, the 5-seed suite, and the interactive demo generator:
+```bash
+pytest tests/ -v
+python src/evaluation/plot_topologies.py
+python src/experiments/run_benchmark_suite.py --study all --seeds 42 43 44 45 46 --workers 8 --device cpu
+```
+
+### Study 1: Clean BayesG Ablation Ladder (`Ring, N=10, 5 Seeds, t_c=50`)
+Decoupling observation corruption (`sensor_spoofing`) from pure behavioral policy flipping (`stealthy_action`, zero observation anomaly):
+
+| Regime | Algorithm | Post-Shock Mean [95% CI] | Post-Shock IQM | Incoming Shock Suppr. ($\uparrow$) | Healthy Kept ($\uparrow$) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `sensor_spoofing` | **IPPO (0-Hop)** | `-3.41 [-7.28, -0.63]` | `-2.04` | `—` | `—` |
+| `sensor_spoofing` | **Networked-PPO** | `-13.14 [-20.50, -5.44]` | `-14.01` | `—` | `—` |
+| `sensor_spoofing` | **BayesG (Heuristic-Only)** | `+3.23 [+1.68, +4.77]` | `+3.20` | `0.643` | `0.886` |
+| `sensor_spoofing` | **BayesG (Pure ELBO)** | `-20.99 [-23.49, -18.29]` | `-20.65` | `0.042` | `0.882` |
+| `sensor_spoofing` | **BayesG-Temporal (historical implementation)** | **`-2.20 [-10.31, +3.51]`** | **`+0.73`** | **`0.736`** | `0.844` |
+| `stealthy_action` | **BayesG (Heuristic-Only)** | `+6.68 [+5.77, +7.47]` | `+6.85` | `0.107` | `0.891` |
+| `stealthy_action` | **BayesG (Pure ELBO)** | `+6.29 [+5.52, +6.84]` | `+6.52` | `0.062` | `0.938` |
+| `stealthy_action` | **BayesG-Temporal (historical implementation)** | `+5.29 [+3.42, +6.84]` | `+5.78` | **`0.829`** | `0.783` |
+
+* **Key Findings**:
+  1. `bayesg_pure_elbo` collapses under `sensor_spoofing` (`-20.99`), whereas `bayesg_temporal` significantly outperforms it (`+18.79`, Welch $p = 0.0080$, Mann-Whitney $p = 0.0159$, Cohen's $d = +2.66$).
+  2. Under `stealthy_action` (uncorrupted observations), `bayesg_heuristic` (`0.107`) and `bayesg_pure_elbo` (`0.062`) fail to detect compromised senders, whereas `bayesg_temporal` suppresses incoming compromised edges by **`0.829`** (~8× higher) via self-supervised cooperative policy surprise while preserving healthy links (`0.783`).
+
+### Study 2: Competing Robust & Adaptive Baselines (`Scale-Free BA, N=12, Hub Shock, 5 Seeds`)
+Post-shock IQM (and Mean) across 4 distinct shock regimes (`sensor_spoofing`, `stealthy_action`, `transient` ep 50–79, `contagious` cascading spread):
+
+| Algorithm | `sensor_spoofing` Post IQM | `stealthy_action` Post IQM | `transient` Post IQM | `contagious` Post IQM |
+| :--- | :---: | :---: | :---: | :---: |
+| **IPPO (0-Hop Shared)** | `-4.11` | `-4.11` | `-4.13` | `-3.58` |
+| **Networked-PPO** | `-26.42` | `+7.02` | `-12.01` | `-31.64` |
+| **GAT-PPO** | `-28.58` | **`+11.06`** | `-8.91` | `-30.08` |
+| **Median-GNN (Byzantine)** | `-16.61` | `+7.46` | `-2.15` | `-16.61` |
+| **Trimmed-Mean GNN** | `-14.06` | `+6.44` | `-2.73` | `-18.88` |
+| **GIB-PPO (Bottleneck)** | `-11.89` | `-4.94` | `-12.25` | `-17.25` |
+| **BayesG-Temporal** | **`-7.66`** (`Comm=0.65`) | `+7.12` (`Comm=0.69`) | **`+0.35`** | `-18.37` |
+| **Independent-PPO (Non-Shared)** | `-1.37` | `-1.37` | `-0.75` | `-2.94` |
+| **Gossip-PPO (DER-AC Style)** | **`+0.17`** | `+0.17` | **`+1.29`** | **`-1.33`** |
+
+* **Key Findings**: Under observation-corrupting hub shocks (`sensor_spoofing`, `transient`, `contagious`), static `Networked-PPO` and `GAT-PPO` amplify poisoning (`-26.42` to `-31.64`). `BayesG-Temporal` cuts communication overhead to `0.65–0.70`, tops all GNN methods on `sensor_spoofing` and `transient` recovery (`+0.35` IQM), while `Median-GNN` outperforms static GNNs without extra inference networks. Non-shared `Gossip-PPO` (gossiping only across operational neighbors) exhibits high shock immunity, though with lower peak cooperation when healthy (`+0.17` vs `+11.06` for `GAT-PPO` under `stealthy_action`).
+
+### Study 3: 7 Controlled Topologies & Post-Quarantine Spectral Fragmentation (`N=12, 5 Seeds`)
+When `BayesG-Temporal` quarantines compromised hubs (`selection_mode="hubs"`, `stealthy_action`):
+- On **`scale_free`** and **`sbm`** graphs, quarantining 25% hubs (`inc_suppr = 0.795–0.802`) collapses healthy subgraph algebraic connectivity to **`λ₂(H) = 0.00`** and fragments the healthy giant component to **`GCC = 0.42–0.56`**.
+- On degree-matched **`regular`** (`λ₂(H) = 0.77`, `GCC = 0.82`) and **`erdos_renyi`** (`λ₂(H) = 0.58`, `GCC = 0.82`), healthy agents stay well-connected after quarantine (`Post Mean = +7.66` on `regular`).
+
+### Study 4: Official COGNAC Benchmarks (NeurIPS 2025, 5 Seeds)
+Evaluated on wrapped PettingZoo environments (`cognac==0.1.8`) under `stealthy_action` shocks:
+- **`cognac_sysadmin`** (`Scale-Free N=10`): All methods learn steady machine maintenance (`Mean Return = 2.05–2.11`, `BayesG-Temporal` lowers `Instability = 0.39` and `Comm = 0.77`).
+- **`cognac_consensus`** (`Watts-Strogatz N=10`): **`IPPO`** (`-1.82 [-7.53, +1.48]`) outperforms GNN variants (`-6.23` to `-13.27`) at 100 episodes—reproducing the COGNAC paper's finding on short-horizon independent learning efficiency.
+- **`cognac_firefighting`** (`N=8`): Comparable convergence across methods (`Mean Return = -2.01 to -2.16`, `median_gnn` / `gat_ppo` slightly ahead).
+- **`cognac_flow`** (`SBM N=10`): `gat_ppo` (`-47.88`) and `ippo` (`-49.99`) stabilize circulation costs better than `median_gnn` (`-179.60`, high coordinate-median outlier variance).
+
+### Hardware Scaling Check (NVIDIA GeForce RTX 5070 Laptop GPU, CUDA 12.8)
+Measured 8-episode `Scale-Free` runs on `cuda`:
+- **`N=25`**: `networked_ppo` `15.22s` (warmup) / `18.81 MB` VRAM; `bayesg_temporal` `2.09s` / `47.52 MB`
+- **`N=50`**: `networked_ppo` `0.33s` / `20.26 MB` VRAM; `bayesg_temporal` `0.78s` / `130.59 MB`
+- **`N=100`**: `networked_ppo` `0.38s` / `23.74 MB` VRAM; `bayesg_temporal` `1.14s` / `436.25 MB`
+
+### Interactive Capstone Demo & Animated Visualizations
+- **Offline Interactive Browser Explorer**: Open [`results/demo/interactive_shock_explorer.html`](results/demo/interactive_shock_explorer.html) in any browser (episode scrubber, play/pause, algorithm & scenario switcher, live $\lambda_2(G_{\text{eff}})$ & edge weight readout).
+- **Executable Walkthrough Notebook**: [`notebooks/02_interactive_marl_demo.ipynb`](notebooks/02_interactive_marl_demo.ipynb)
+- **Animated Shockwave GIFs**:
+  - [`results/demo/shockwave_quarantine_ba.gif`](results/demo/shockwave_quarantine_ba.gif)
+  - [`results/demo/transient_recovery_sbm.gif`](results/demo/transient_recovery_sbm.gif)
+  - [`results/demo/cognac_sysadmin_cascade.gif`](results/demo/cognac_sysadmin_cascade.gif)
+
+---
+
+## 🔬 Initial Prototype Suite (Priorities 1–4, Single Seed 42)
 
 ### 1. Unified Training & Hardware Support (Priority 1)
 All three decentralized MARL algorithms are fully implemented with multi-agent Generalized Advantage Estimation (GAE) and unified under [`src/experiments/run_experiment.py`](src/experiments/run_experiment.py):
