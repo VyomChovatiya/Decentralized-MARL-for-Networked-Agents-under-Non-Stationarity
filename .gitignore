@@ -82,3 +82,29 @@ tmp/
 temp/
 .chart-data-*/
 .~lock.*#
+
+# Local experiment runtime state and regenerated caches
+*.pid
+/results/**/*.lock
+/results/**/matplotlib_cache/
+/results/**/progress.jsonl
+/results/**/source/
+/results/**/events.jsonl
+/results/**/steps.jsonl
+
+# Scheduler smoke tests, duplicate team workspaces and transient demo runs
+/results/*smoke*/
+/results/team_consensus/
+/results/research_demo/[0-9a-f]*/
+/results/worker_headroom_2026_11_29/source/
+
+# Large local data bundles and document build intermediates
+/output/pdf/measured_data_snapshot.zip
+/output/pdf/run_index.json
+/output/**/.chart-data-*/
+/output/**/*.inspect.ndjson
+/output/**/*_candidate.pptx
+node_modules/
+
+# Publishable completed-sweep reports (override the PDF rule above)
+!/output/pdf/Completed_Consensus_Sweep_*.pdf

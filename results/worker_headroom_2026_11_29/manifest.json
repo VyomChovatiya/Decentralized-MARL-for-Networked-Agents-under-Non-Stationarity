@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-11-28T20:04:13.775722+00:00",
+  "spec": {
+    "topologies": [
+      "ring"
+    ],
+    "algorithms": [
+      "networked_ppo",
+      "bayesg_adaptive",
+      "independent_ppo"
+    ],
+    "regimes": [
+      "reward_redistribution"
+    ],
+    "selections": [
+      "random"
+    ],
+    "agents": [
+      20,
+      50
+    ],
+    "seeds": [
+      69,
+      67,
+      420
+    ],
+    "episodes": 25,
+    "max_steps": 50,
+    "shock_step": 13,
+    "transient_end": 85,
+    "eval_interval": 5
+  },
+  "total_jobs": 18,
+  "source_hash": "56ce594b9cdb124f9f03c5d6585d3d8ee9116b377e0d64704512e68852b415f0",
+  "git_revision": "dde7591c482d500e48159dadde48e84098c5b131",
+  "git_dirty": true,
+  "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+  "notes": [
+    "50 is an episode step limit; native early termination is retained.",
+    "none disables agent shocks but not topology churn.",
+    "boundary includes the aliases periphery/peripheral; aliases are not duplicated.",
+    "Graph and algorithm aliases are not duplicated.",
+    "Each completed job includes model weights; step replay is disabled to limit disk use."
+  ]
+}

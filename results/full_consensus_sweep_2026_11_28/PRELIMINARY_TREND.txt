@@ -1,0 +1,38 @@
+PRELIMINARY OBSERVED RESULTS
+2026-11-29T10:13:40.046945+05:30
+6608 completed cases of 7650; 1042 missing.
+Metric: final held-out native return. Each comparison uses only configurations with all five matched seeds for both algorithms.
+Positive differences favor Adaptive BayesG. These are descriptive means. The unfinished suite has uneven topology coverage. No results are imputed.
+
+Adaptive BayesG compared with bayesg_temporal
+  erdos_renyi: mean difference -14.411; 9/40 configurations have positive mean differences.
+  grid: mean difference -12.807; 7/40 configurations have positive mean differences.
+  ring: mean difference -6.923; 13/40 configurations have positive mean differences.
+  sbm: mean difference -12.497; 12/48 configurations have positive mean differences.
+  scale_free: mean difference -18.043; 5/60 configurations have positive mean differences.
+  watts_strogatz: mean difference -15.079; 7/40 configurations have positive mean differences.
+
+Adaptive BayesG compared with networked_ppo
+  erdos_renyi: mean difference -13.214; 13/40 configurations have positive mean differences.
+  grid: mean difference -7.340; 18/40 configurations have positive mean differences.
+  ring: mean difference -10.239; 10/40 configurations have positive mean differences.
+  sbm: mean difference -17.108; 5/48 configurations have positive mean differences.
+  scale_free: mean difference -20.339; 4/60 configurations have positive mean differences.
+  watts_strogatz: mean difference -14.394; 11/40 configurations have positive mean differences.
+
+Adaptive BayesG compared with ippo
+  erdos_renyi: mean difference -7.936; 10/35 configurations have positive mean differences.
+  grid: mean difference +0.354; 16/35 configurations have positive mean differences.
+  ring: mean difference +1.033; 14/35 configurations have positive mean differences.
+  sbm: mean difference -4.715; 16/44 configurations have positive mean differences.
+  scale_free: mean difference -7.966; 16/55 configurations have positive mean differences.
+  watts_strogatz: mean difference -8.333; 7/35 configurations have positive mean differences.
+
+Adaptive BayesG compared with independent_ppo
+  erdos_renyi: mean difference -1.370; 15/35 configurations have positive mean differences.
+  grid: mean difference +6.299; 21/35 configurations have positive mean differences.
+  ring: mean difference +8.773; 25/35 configurations have positive mean differences.
+  sbm: mean difference -1.603; 17/44 configurations have positive mean differences.
+  scale_free: mean difference -3.924; 24/55 configurations have positive mean differences.
+  watts_strogatz: mean difference -0.897; 15/35 configurations have positive mean differences.
+

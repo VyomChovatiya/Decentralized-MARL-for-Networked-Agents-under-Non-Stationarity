@@ -1,0 +1,12 @@
+{
+  "state": "completed",
+  "started_at": "2026-11-28T20:04:14.150435+00:00",
+  "updated_at": "2026-11-28T20:08:24.818655+00:00",
+  "pid": 44,
+  "total": 18,
+  "completed": 18,
+  "failed": 0,
+  "remaining": 0,
+  "active": [],
+  "workers": 7
+}

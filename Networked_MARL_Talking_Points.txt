@@ -1,0 +1,826 @@
+TALKING POINTS AND DEFINITIONS
+Decentralized MARL for Networked Agents under Non-Stationarity
+One section per slide, in the same order as the PDF.
+
+==============================================================================
+SLIDE 1: Decentralized MARL for Networked Agents under Non-Stationarity
+==============================================================================
+
+What to say:
+  - We study teams of agents on a graph that can only talk to their neighbours, and what
+    happens when some of them suddenly turn bad.
+  - The talk has two parts. First, the four extensions we were asked to implement after the
+    mid-semester review, and what our 840-run test suite says about them.
+  - Second, the full team benchmark: 13 methods, 7 graph families and teams of 10 to 50
+    agents.
+
+Terms on this slide:
+  * MARL: Multi-agent reinforcement learning: several agents learn policies at the same time
+    from reward.
+  * Decentralized: Each agent acts on its own observation plus messages from graph
+    neighbours. No central controller.
+  * Non-stationarity: From one agent’s view the environment keeps changing, because
+    teammates’ behaviour changes (they learn, fail, or are attacked).
+  * BayesG: Bayesian ego-graph inference (Duan, Lu & Xuan, NeurIPS 2025): each agent learns
+    a probability of keeping each incoming link.
+
+==============================================================================
+SLIDE 2: What we were asked to implement
+==============================================================================
+
+What to say:
+  - After the mid-semester review we agreed on four extensions with Prof. Trivedi. These are
+    the core of our contribution.
+  - One: a new lower bound for the BayesG link beliefs that understands a sudden change.
+    Two: a stealthier attack that keeps the overall vote distribution unchanged. Three: a
+    penalty on the communication masks. Four: a probability distribution for choosing who
+    becomes an adversary.
+  - All four are in the code base with tests. 93 tests pass, 21 of them new, and every
+    existing algorithm still gives bit-identical results, so nothing we added changed
+    earlier results.
+  - The next slides explain each one, then the results.
+
+Terms on this slide:
+  * ELBO: Evidence lower bound: a quantity that is always ≤ the log-probability of the data.
+    Maximising it is a principled training target.
+  * Byzantine agent: An agent that sends wrong information, possibly on purpose. The name
+    comes from the Byzantine Generals problem (Lamport et al., 1982).
+  * Communication mask: The learned keep-probability μ on each link (0 = ignore that
+    neighbour, 1 = full weight).
+  * Adversary selection: The rule that decides how many and which agents are shocked.
+
+==============================================================================
+SLIDE 3: Improvement 1 · The problem with the original bound, and our fix
+==============================================================================
+
+What to say:
+  - In the original BayesG bound, every link’s belief is pulled toward the same prior, 0.85,
+    at every step. That is fine if nothing changes. After a shock it is a problem: the model
+    has no memory that a link was good until episode 50 and then went bad.
+  - Our fix adds one hidden variable per link: a change switch c. If there was no change,
+    today’s prior is yesterday’s belief, so the model remembers. If there was a change, the
+    prior resets to the original Bern(p₀).
+  - How does the model decide? From surprise. A small predictor guesses each neighbour’s
+    next action and reward. Without a change, the prediction errors look like ordinary
+    noise, N(0, 1). After a change they are about s times larger, N(0, s²).
+  - h, the hazard, is how often we expect changes a priori.
+
+Terms on this slide:
+  * Z_ij: Latent link switch from neighbour j to agent i: 1 = listen, 0 = ignore.
+  * q(Z_ij; φ_ij): Agent i’s belief about that switch: a keep-probability μ_ij produced by a
+    small network with parameters φ.
+  * p₀: Prior keep-probability, 0.85 (“most links are useful”).
+  * 𝓛_θ,φ: The reinforcement-learning (PPO) loss when acting with these masks.
+  * KL: Kullback–Leibler divergence: a distance between two probability distributions (0
+    when equal).
+  * c_ij^t, h: Hidden “link changed at step t” switch, and its prior probability (the
+    hazard).
+  * e_ij^t, s: Surprise: standardised prediction error of neighbour j. s = how much larger
+    surprises get after a change (s = 3).
+
+If asked:
+  ? Where does the surprise come from? A small recurrent model predicts each agent’s next
+    action and reward from its own history. Its errors are turned into a z-score with a
+    running mean and variance (decay 0.99), using only past data.
+
+==============================================================================
+SLIDE 4: Improvement 1 · The new bound and its closed-form change probability
+==============================================================================
+
+What to say:
+  - This is the new lower bound. For every link there are two pulls: (1 − r) times “stay
+    close to yesterday’s belief”, and r times “go back to the prior”. r is the belief that
+    the link just changed.
+  - The third term charges for believing in changes more often than the hazard h says is
+    normal. The last term rewards explaining the observed surprise well.
+  - The key result is that the best r has a closed form, ρ. It is a sigmoid of three pieces
+    of evidence: the hazard, how far the belief has drifted, and Λ, the log-likelihood ratio
+    of the surprise under “changed” versus “unchanged”.
+  - On the right is ρ against surprise. A calm neighbour gives 0.005, so the link remembers.
+    At 4 standard deviations ρ is 0.86, so the link mostly resets. With no drift in the
+    belief the switch-over point is about 3.35 standard deviations.
+
+Terms on this slide:
+  * r_ij: The agent’s belief that link (i, j) just changed (between 0 and 1).
+  * ρ_ij = r*_ij: The optimal change probability, computed in closed form (change_prob in
+    the code).
+  * σ(x): Sigmoid 1 / (1 + e^−x): squashes any number to a probability.
+  * Λ (Lambda): Log-likelihood ratio of the surprise: changed vs unchanged. −log 3 = −1.10
+    at zero surprise, growing with e².
+  * log(h / (1 − h)): Starting log-odds from the hazard alone: −3.89 for h = 0.02 (“changes
+    are rare”).
+
+If asked:
+  ? The worked example uses a link whose belief moved little: KL to yesterday 0.01, KL to
+    the prior 0.30.
+
+==============================================================================
+SLIDE 5: Improvement 1 · The full training loss, and why it is still a valid bound
+==============================================================================
+
+What to say:
+  - This is the full loss. It is PPO, the value loss and the entropy bonus as before, two
+    prediction losses for neighbours’ actions and rewards, and then our graph term averaged
+    over all real links.
+  - Three properties to highlight. It is still a proper lower bound, because it is the ELBO
+    of a bigger model. It strictly generalises the original: with h = 1 it is exactly eq.
+    11. And ρ is used with a stop-gradient, which is exact because ρ is already optimal.
+  - Compared with our earlier Adaptive BayesG, the two weights add to one, so a detected
+    change really resets the belief. ρ is also a real probability derived from the bound.
+  - Everything else, including networks, features and prediction heads, is identical to
+    Adaptive BayesG, so the comparison isolates the bound.
+
+Terms on this slide:
+  * 𝓛_PPO: Clipped PPO policy loss.
+  * c_v 𝓛_V: Critic (value) loss, weight 0.5.
+  * c_H 𝓗: Entropy bonus, weight 0.01, keeps exploration.
+  * η_a 𝓛_CE: Cross-entropy for predicting each neighbour’s next action (weight 0.5).
+  * η_r 𝓛_Huber: Huber loss for predicting received reward (weight 0.5). Less sensitive to
+    outliers than squared error.
+  * β: Weight of the graph term relative to the RL loss (0.08).
+  * 𝓔, |𝓔|: The set of physical links and their number.
+  * sg: Stop-gradient: used as a fixed value, not trained through.
+  * Assumed-density filtering: Using yesterday’s approximate belief in place of the exact
+    posterior at t − 1.
+
+If asked:
+  ? Caveat to state if asked: yesterday’s belief stands in for the exact posterior (assumed-
+    density filtering), so the bound is on the step-by-step evidence under that
+    approximation.
+
+==============================================================================
+SLIDE 6: Improvement 2 · A Byzantine flip that keeps the vote share unchanged
+==============================================================================
+
+What to say:
+  - The old adversarial flip turns every bad agent’s 1 into 0 and 0 into 1. That shifts the
+    average vote, so a defence that watches the average or takes a median can notice it.
+  - Our flip is smarter. The bad agents swap their votes in balanced pairs. In the example,
+    five shocked agents intend 1, 0, 0, 0, 1. After the swap four of the five are wrong, but
+    the share of 1s is still 2 in 5.
+  - Exactly 2 × min(n₁, n₀) agents flip, which is the maximum possible without changing the
+    share. If all shocked agents agree, none can flip.
+  - This is the right stress test for BayesG, because only per-neighbour tracking can catch
+    it. We read Prof. Trivedi’s “keep the mean zero” as “the shock changes the mean by
+    zero”.
+
+Terms on this slide:
+  * S: Set of shocked (Byzantine) agents.
+  * a_i, a′_i: Action agent i intended, and the action actually sent.
+  * v̄, Δv̄: Average vote (fraction voting 1) and how much the shock changes it, always
+    exactly 0.
+  * n₁, n₀: Number of shocked agents intending 1 and 0.
+  * Median / average-watching defence: A rule that looks only at the population of votes,
+    not at who sent which.
+
+If asked:
+  ? Tested over 50 random rounds: the number voting 1 is identical before and after, honest
+    agents are untouched, and the number flipped equals 2·min(n₁, n₀).
+  ? For regimes that also corrupt observations, the shocked agents’ observations are swapped
+    among themselves the same way.
+
+==============================================================================
+SLIDE 7: Improvement 3 · A penalty on the communication masks
+==============================================================================
+
+What to say:
+  - The third extension adds two optional costs on the masks. Both default to zero, so
+    earlier results are unchanged.
+  - The L1 term charges for every link kept, which is exactly our communication-cost metric.
+    The entropy term charges for indecision, so masks become clearly on or off.
+  - A useful point for the viva: in the stationary bound, the L1 term is mathematically
+    identical to lowering the prior keep-probability. λ₁ = 0.05 is the same as p₀ = 0.75. So
+    it is a Bayesian prior, not an ad-hoc hack.
+  - The risk is that too strong a penalty cuts useful links or freezes masks too early, so
+    the weights were tuned on separate seeds.
+
+Terms on this slide:
+  * μ_ij: Keep-probability (mask value) of the link from j to i.
+  * λ₁: Weight of the L1 (communication-cost) term.
+  * λ_H: Weight of the entropy (indecision) term.
+  * H(μ): Binary entropy: 0 at μ = 0 or 1, maximum log 2 ≈ 0.69 at μ = 0.5.
+  * logit p: Log-odds, log(p / (1 − p)).
+
+If asked:
+  ? Under Improvement 1 the prior term is weighted by ρ, so there the L1 term acts as a
+    steady cost on links rather than an exact prior change.
+
+==============================================================================
+SLIDE 8: Improvement 4 · A probability distribution for choosing the adversaries
+==============================================================================
+
+What to say:
+  - A fixed 30% random set measures robustness to one particular attack. We wanted expected
+    robustness over a distribution of realistic attacks.
+  - How many: we draw the count K from a beta-binomial. It has the same average as the
+    binomial, 3 agents out of 10, but more spread, so some attacks are small and some are
+    large. κ controls the spread.
+  - Which ones: the probability of picking agent i grows with (degree + 1) to the power α. α
+    = 0 is uniform, positive α prefers hubs and negative α prefers edge agents. On a star
+    graph the hub goes from 0.10 at α = 0 to 0.36 at α = 1.
+  - The old random, hubs and boundary modes are now special cases of one formula. The chosen
+    agents and every agent’s probability are saved with each run.
+
+Terms on this slide:
+  * K: Number of adversaries, kept between 1 and N − 1.
+  * f: Target fraction of bad agents (0.3).
+  * κ (kappa): Concentration: large κ behaves like the binomial, small κ gives very uneven
+    attack sizes.
+  * Beta-binomial: First draw an attack strength p from a Beta distribution with mean f,
+    then flip a p-coin for each agent.
+  * deg_i: Number of links of agent i. The +1 keeps the formula defined for isolated agents.
+  * α (alpha): Placement knob: > 0 favours hubs, < 0 favours poorly connected edge agents, 0
+    = uniform.
+
+If asked:
+  ? Agents are drawn one after another without replacement. Later picks use the same weights
+    among agents not yet chosen.
+
+==============================================================================
+SLIDE 9: How the four improvements fit into one training episode
+==============================================================================
+
+What to say:
+  - This puts the four pieces together in one training episode.
+  - The adversaries are chosen once per run with the new distribution: Improvement 4.
+  - At every step agents weight their neighbours’ messages by the masks and act. After the
+    shock starts, the bad agents’ votes are swapped without changing the vote share:
+    Improvement 2. The environment rewards the honest agents, and each agent’s prediction
+    errors give the surprise e, which feeds the next step.
+  - At the end of the episode the loss combines PPO with the new graph term weighted by ρ
+    (Improvement 1) and the mask penalty (Improvement 3), and all networks are updated.
+
+Terms on this slide:
+  * Episode: One play-through of the consensus game (30 steps in our suite).
+  * Step: One round in which every agent sends messages and votes.
+
+==============================================================================
+SLIDE 10: How we tested the extensions: 840 runs
+==============================================================================
+
+What to say:
+  - We tested the extensions with 840 runs in four suites. The main benchmark is 480 runs:
+    four graph families, both flip types, six methods and ten seeds.
+  - Three smaller suites test adversary placement, a longer CoGNAC SysAdmin task, and a
+    random shock time.
+  - All tuning used separate validation seeds, 100 to 102. The ten test seeds were never
+    seen during tuning, so the test numbers are not over-fitted.
+  - The work was split between the cloud machine and my PC, with the same code and checked
+    configs.
+
+Terms on this slide:
+  * Stealthy-action shock: Shocked agents’ actions change, but their observations stay
+    clean.
+  * Held-out return: Return from greedy evaluation episodes not used for training, scored on
+    honest agents.
+  * Validation vs test seeds: Seeds used to choose settings vs seeds used only for the final
+    numbers.
+  * CoGNAC SysAdmin: A benchmark task from CoGNAC (NeurIPS 2025) where agents keep networked
+    machines running.
+  * SBM: Stochastic block model: dense communities with sparse links between them.
+
+==============================================================================
+SLIDE 11: Tuning on validation seeds: hazard, surprise scale and mask penalty
+==============================================================================
+
+What to say:
+  - We tuned the two new knobs of the bound on validation seeds only. h = 0.005 with s = 3
+    was best, at 5.07.
+  - The pattern is clear: a small hazard works best. The model should assume changes are
+    rare and need real evidence before resetting a link.
+  - For the mask penalty, every setting scored below no penalty, and stronger penalties hurt
+    more. We still carried the mildest setting into the main benchmark so it would be tested
+    on fresh seeds.
+
+Terms on this slide:
+  * Hazard h: Prior probability of a change at any step.
+  * s: How much larger surprises are after a change.
+  * λ₁, λ_H: Mask penalty weights (L1 and entropy).
+
+If asked:
+  ? 0.005 is the smallest h we tried, so the best value could be lower still.
+
+==============================================================================
+SLIDE 12: Main benchmark: NS-ELBO has the highest average return after the shock
+==============================================================================
+
+What to say:
+  - This is the main result for our extensions. Averaged over all graphs and both flip
+    types, NS-ELBO has the highest return after the shock: 6.11.
+  - Networked-PPO is at 5.38 and Temporal BayesG at 5.07. Our earlier Adaptive BayesG is at
+    3.83, and IPPO without communication is at −5.05.
+  - Be honest about the whiskers: NS-ELBO, Networked-PPO and Temporal overlap. The paired
+    tests on the next slides are stronger, because they compare methods on the same seed.
+
+Terms on this slide:
+  * 95% bootstrap interval: Range from resampling the 10 seeds 10,000 times. It shows how
+    much the mean could move with different seeds.
+  * Mean return after the shock: Average greedy evaluation return over evaluations after
+    episode 50, on honest agents.
+
+==============================================================================
+SLIDE 13: Main benchmark by setting: NS-ELBO is best in 3 of 8 and never below 3.9
+==============================================================================
+
+What to say:
+  - Here is the same benchmark broken down by setting.
+  - NS-ELBO wins three of the eight settings and never drops below 3.9. Its biggest wins are
+    on Watts–Strogatz graphs, at 7.00 and 8.03. There, a few shortcut edges carry the bad
+    agents’ messages across the whole network, so selectively turning links down matters
+    most.
+  - Networked-PPO is best on SBM. The communities are dense, so averaging over all
+    neighbours already gives enough honest evidence.
+
+Terms on this slide:
+  * Watts–Strogatz: Small-world graph: mostly local links plus a few long shortcuts.
+  * Adversarial flip: The old shock: every bad agent inverts its vote.
+  * Mean-preserving flip: Improvement 2: votes swapped in balanced pairs, share unchanged.
+
+==============================================================================
+SLIDE 14: Paired tests: NS-ELBO is significantly better than Adaptive BayesG and IPPO
+==============================================================================
+
+What to say:
+  - The fair way to compare methods is pairwise on the same seeds. For each seed we average
+    the difference over the eight settings, then run an exact sign-flip test over the ten
+    seeds, with Holm correction for these six tests.
+  - NS-ELBO beats IPPO by 11.2 and Adaptive BayesG by 2.28. Both survive the correction,
+    with Holm p of 0.012 and 0.020.
+  - The second one is the cleanest test of our new bound: Adaptive and NS-ELBO share every
+    network and feature, and only the bound differs. So the bound itself helps.
+  - Against Temporal BayesG and Networked-PPO the differences are positive but within noise,
+    and we don’t claim them.
+
+Terms on this slide:
+  * Paired difference: Method A − method B on the same seed and setting.
+  * Exact sign-flip test: Randomly flip the sign of each seed’s difference (all 2¹⁰ ways) to
+    see how unusual the observed mean is if there were no real difference.
+  * Holm correction: Adjusts p-values when running several tests, so the chance of any false
+    positive stays at 5%.
+
+If asked:
+  ? Per-setting tests: with 10 seeds the smallest exact p is 2/1024 ≈ 0.002, but Holm over
+    48 tests needs p < 0.001, so no single setting can pass Holm. With Benjamini–Hochberg,
+    NS-ELBO beats IPPO in 5 of 8 settings and beats Adaptive on ring with the mean-
+    preserving flip (+3.18 [1.48, 5.33]).
+  ? The 5-seed pilot found NS-ELBO 7.08 below Temporal on ring with the mean-preserving
+    flip. With tuned h and 10 seeds that gap is −0.42 [−4.25, 3.02], i.e. nothing. The pilot
+    used an untuned h = 0.02.
+
+==============================================================================
+SLIDE 15: Improvement 2 result: hiding the shock in the average barely affects per-neighbour learners
+==============================================================================
+
+What to say:
+  - Does the new, stealthier flip change anything? For most learners, very little, and that
+    is the expected result.
+  - The mean-preserving flip is built to fool anything that watches the overall vote share.
+    Our BayesG learners judge each neighbour’s messages separately, so the hidden shock does
+    not fool them.
+  - Networked-PPO, which trusts everyone equally, tends to lose a bit more, −1.38, though
+    that is not significant. IPPO is exactly zero by construction: its agents never hear
+    each other.
+
+Terms on this slide:
+  * Mean-preserving − adversarial: Score under the new flip minus score under the old flip,
+    same seed and method.
+
+==============================================================================
+SLIDE 16: Training with soft masks is fair: sampling real 0/1 masks at test time loses nothing
+==============================================================================
+
+What to say:
+  - A likely viva question: are soft masks cheating? We train with the probability itself as
+    the mask weight, while BayesG theory samples 0/1 masks.
+  - We evaluated the same trained models three ways. Sampling real 0/1 masks gives the same
+    score as soft masks for every method. All intervals include zero.
+  - Rounding at 0.5 is slightly worse every time, because it throws away the uncertainty. It
+    costs NS-ELBO the most, because its probabilities sit closer to the prior of 0.85 and
+    get rounded more often.
+
+Terms on this slide:
+  * Soft mask: Use the keep-probability μ directly as the message weight.
+  * Sampled mask: Draw each link on or off with probability μ (as BayesG theory assumes).
+  * Threshold mask: Link on if μ > 0.5, else off.
+
+If asked:
+  ? Why soft masks in training? With sampled masks the PPO probability ratio was not 1 even
+    before any update (a bug we found), which corrupts learning. Using the probability as
+    the weight fixes that.
+
+==============================================================================
+SLIDE 17: Does ρ react to the shock? No: the bound works as a steady forgetting filter
+==============================================================================
+
+What to say:
+  - We checked whether ρ, the change probability, actually jumps at the shock. It does not:
+    0.028 before and 0.026 after, a difference indistinguishable from zero.
+  - So NS-ELBO does not win by detecting the shock and resetting. It wins through the shape
+    of its graph term. With a steady ρ of about 0.03, every update pulls the masks 97%
+    toward yesterday’s belief and 3% toward the prior. That is a gentle forgetting filter
+    that keeps masks from freezing.
+  - The honest reading: the detection mechanism is correct but under-powered for a stealthy
+    shock with such a cautious hazard. Per-neighbour surprise signals are the natural next
+    step.
+
+Terms on this slide:
+  * ρ (change probability): The bound’s estimate that a link just changed, from the closed
+    form on slide 4.
+  * Forgetting filter: An update that keeps most of the old belief and mixes in a little of
+    the prior, so old evidence slowly fades.
+
+==============================================================================
+SLIDE 18: Improvement 4 result: who gets attacked, hubs vs the edge of the graph
+==============================================================================
+
+What to say:
+  - With the new selection distribution we can move the attack from edge agents to hubs with
+    one knob, α.
+  - With 10 agents and 3 adversaries, none of these trends is significant. NS-ELBO does lean
+    toward doing worse when hubs are attacked, which makes sense, because a corrupted hub
+    reaches many agents at once.
+  - The sampler itself works as designed. At this team size, placement does not separate the
+    methods.
+
+Terms on this slide:
+  * α = −2 / 0 / +2: Mostly edge agents / uniform / mostly hubs.
+  * Hubs − edge: Return when hubs are attacked minus return when edge agents are attacked.
+
+==============================================================================
+SLIDE 19: Random shock time: NS-ELBO keeps its score while Temporal BayesG drops
+==============================================================================
+
+What to say:
+  - The bound was designed for changes at unknown times, so we drew the shock episode at
+    random between 30 and 70.
+  - Compared with the fixed shock at 50, Temporal BayesG loses about 2 to 3 points, while
+    NS-ELBO holds its score.
+  - On scale-free graphs NS-ELBO beats Temporal by 3.73 with an interval above zero. Pooled
+    over both graphs it is +2.65, p = 0.13. We call this suggestive, not proven.
+
+Terms on this slide:
+  * Random shock time: The shock episode is drawn per seed from 30–70 (seeds 42–51 got 56,
+    49, 35, 41, 52, 32, 68, 39, 55, 56).
+
+==============================================================================
+SLIDE 20: Longer CoGNAC SysAdmin run: this task cannot separate the methods at 10 agents
+==============================================================================
+
+What to say:
+  - We also ran the official CoGNAC SysAdmin task for longer, 200 episodes with the shock at
+    100.
+  - All six methods land within 0.14 of each other, and IPPO without any communication is as
+    good as the rest.
+  - So at 10 agents this task does not reward communication and cannot separate the methods.
+    We report it as a limitation of the benchmark at this size, not as evidence for or
+    against any method.
+
+Terms on this slide:
+  * CoGNAC: Cooperative Graph-based Networked Agent Challenges (Sintes & Bušić, NeurIPS 2025
+    Datasets & Benchmarks).
+
+If asked:
+  ? The only uncorrected hit is NS-ELBO − Adaptive on scale-free, +0.081 [0.019, 0.139], p =
+    0.039.
+
+==============================================================================
+SLIDE 21: Our extensions: what the 840 runs show
+==============================================================================
+
+What to say:
+  - To summarise our part. NS-ELBO has the best average score and is significantly better
+    than Adaptive BayesG and IPPO. Because Adaptive and NS-ELBO differ only in the bound,
+    the bound itself is what helps.
+  - Two methodological checks also passed: soft masks are a fair training shortcut, and the
+    mean-preserving flip does not fool per-neighbour learners.
+  - We are equally clear about what does not hold: no significant win over Temporal or
+    Networked-PPO, ρ does not detect the shock, and the mask penalty is a negative result.
+  - Now the second part: the full benchmark the team ran across all graph families and team
+    sizes.
+
+==============================================================================
+SLIDE 22: Part 2 · Full benchmark across topologies, team sizes and shocks
+==============================================================================
+
+What to say:
+  - The second part is the full benchmark the team ran: almost 10,000 runs.
+  - The focused study compares five core algorithms over seven graph families, team sizes
+    from 10 to 50 and eight shock regimes, all with five matched seeds. The exploratory runs
+    add eight more algorithms on ring graphs, and a pilot tests CoGNAC SysAdmin and
+    ablations.
+
+Terms on this slide:
+  * Matched seeds: Every algorithm is run with the same 5 seeds (69, 67, 420, 42, 50), so
+    comparisons can be paired.
+
+==============================================================================
+SLIDE 23: The 13 algorithms and what each one tests
+==============================================================================
+
+What to say:
+  - This is the full method list. The no-communication baselines are immune to message
+    poisoning. Gossip, Networked-PPO and GAT represent standard communication. Median,
+    trimmed mean and GIB are robust-aggregation defences.
+  - The BayesG variants learn link weights: Heuristic and Legacy add explicit outlier rules,
+    Pure-ELBO uses only the instantaneous variational bound. Temporal BayesG adds a memory
+    of each neighbour’s behaviour, and Adaptive BayesG is the experimental change-aware
+    version.
+  - The top line restates non-stationarity, and the zero-sum reward transfer used in the
+    reward-redistribution shock.
+
+Terms on this slide:
+  * Gossip-PPO: Agents average policy parameters with neighbours instead of exchanging
+    observation messages.
+  * GAT / GATv2: Graph attention network: learns attention weights over neighbours (4 heads
+    here).
+  * Median / Trimmed-mean GNN: Combine neighbours’ messages with a coordinate-wise median,
+    or a mean that discards the extremes.
+  * GIB: Graph information bottleneck: compresses messages through a Gaussian bottleneck.
+  * Δ_i = α(r_i − r̄_S): Reward transferred to selected agent i in the reward-redistribution
+    shock. Transfers sum to zero (max logged error 3.27 × 10⁻¹³).
+  * GRU: Gated recurrent unit: a small recurrent network that remembers recent history.
+
+==============================================================================
+SLIDE 24: Protocol and coverage: 6 of 7 graph families are complete
+==============================================================================
+
+What to say:
+  - Compared with the mid-semester suite, everything is bigger and stricter: five seeds
+    instead of one, held-out evaluation instead of training curves, and seven graph families
+    with teams up to 50.
+  - Six of the seven graph families are complete. All 766 missing runs are on regular
+    graphs, so rankings involving regular graphs are partial.
+
+Terms on this slide:
+  * k-hop: How many graph steps a message travels before aggregation.
+  * Held-out greedy evaluation: 4 evaluation episodes every 10 training episodes, acting
+    greedily, not used for learning.
+
+==============================================================================
+SLIDE 25: Result 1 · Normal operation: communication beats no communication
+==============================================================================
+
+What to say:
+  - With no shock at all, on a ring of 10, the communicating methods clearly beat the no-
+    communication baselines.
+  - Networked-PPO is best at +5.72, against −11.99 for IPPO and −20.65 for Independent PPO.
+    Each agent’s reading is noisy, and pooling neighbours’ evidence cancels much of the
+    noise.
+  - Temporal and Adaptive BayesG end the run close to Networked-PPO, but their late-window
+    intervals are wide.
+
+Terms on this slide:
+  * Post-50 return: Mean held-out return at checkpoints 50–100.
+  * Final (ep. 100): Held-out return at the last checkpoint only.
+  * Training mean: Mean training-episode return over the whole run.
+  * Instability σ: Standard deviation of return in a window around the shock point.
+  * Link weight: Average soft weight on links (1 = full communication, 0 = none).
+
+==============================================================================
+SLIDE 26: Result 2 · Sensor spoofing on a ring: plain averaging collapses
+==============================================================================
+
+What to say:
+  - Now 30% of agents have corrupted sensors and inverted actions from episode 50.
+  - Networked-PPO collapses: −19.70, a shock drop of 70.6, and a recovery latency of almost
+    29. Corrupted messages flow straight into healthy agents’ decisions.
+  - Temporal BayesG holds best at −5.50 and recovers fastest. It is the method that down-
+    weights surprising neighbours.
+
+Terms on this slide:
+  * Sensor spoofing: Shocked agents’ observations are corrupted and their actions
+    overridden.
+  * Shock drop: Pre-shock mean return minus the post-shock minimum.
+  * Latency: Stored recovery-window index: how many evaluation windows until return recovers
+    (a diagnostic, not exact episodes).
+
+If asked:
+  ? Post-shock scores exclude the compromised agents.
+
+==============================================================================
+SLIDE 27: Result 3 · Stealthy action shock: with clean sensors, plain averaging survives
+==============================================================================
+
+What to say:
+  - Same setup, but only actions are inverted. The sensors, and therefore the messages, stay
+    accurate.
+  - Now Networked-PPO is fine again at +0.81. That tells us its failure on the previous
+    slide was caused by poisoned features, not by the action flip itself.
+  - Temporal BayesG does worse here, −10.62, because it cuts links to agents that behave
+    strangely even though their messages are still useful.
+
+Terms on this slide:
+  * Stealthy action: Shocked agents’ actions are changed, but their observations stay clean.
+
+If asked:
+  ? IPPO and Independent PPO have the same numbers as on the spoofing slide: without
+    messages, corrupting a shocked agent’s own sensor cannot reach the honest agents.
+
+==============================================================================
+SLIDE 28: Result 4 · Reward redistribution: larger teams amplify cooperative return
+==============================================================================
+
+What to say:
+  - Here shocked agents secretly transfer reward among themselves, a zero-sum change.
+    Observations and actions are untouched.
+  - Communication helps at both sizes, and much more in large teams: Networked-PPO reaches
+    +25.5 at N = 50 against +5.8 at N = 10, and Adaptive BayesG +20.4 at N = 50.
+  - With more neighbours, each agent pools more honest evidence.
+
+Terms on this slide:
+  * Reward redistribution: Δ_i = α(r_i − mean r) among selected agents; total reward is
+    unchanged; equal rewards give zero transfer.
+  * Native return: Return before redistribution, scored over the full team.
+
+==============================================================================
+SLIDE 29: Result 5 · Hub vs edge shocks on heterogeneous graphs
+==============================================================================
+
+What to say:
+  - On graphs with hubs and communities, we compared attacking the best-connected agents
+    with attacking the least-connected ones.
+  - Pooled over team sizes, Networked-PPO is highest in all four cells, followed by Temporal
+    BayesG. Hub vs edge targeting changes each method’s score only slightly.
+  - Adaptive BayesG trails Temporal clearly on SBM, by about 13 points; on scale-free the
+    interval includes zero.
+
+Terms on this slide:
+  * Hubs: Agents with the highest degree.
+  * Edge (boundary): Agents with the lowest degree.
+  * SBM: Stochastic block model graph with communities.
+
+If asked:
+  ? These pooled cells mix the reward-redistribution and stealthy-action shocks, both of
+    which leave observations clean. That is why Networked-PPO does well here.
+
+==============================================================================
+SLIDE 30: Result 6 · Performance across all seven graph families
+==============================================================================
+
+What to say:
+  - Across graph families, Temporal BayesG has the highest average return on most graphs.
+  - The table on the right is the paired comparison for Adaptive BayesG. It trails Temporal
+    clearly on Erdős–Rényi, grid, SBM, scale-free and Watts–Strogatz. Ring and regular are
+    inconclusive, and regular is incomplete.
+
+Terms on this slide:
+  * Erdős–Rényi (ER): Random graph: each pair linked with the same probability.
+  * Scale-free (SF): A few highly connected hubs (Barabási–Albert).
+  * Watts–Strogatz (WS): Small world: local links plus a few shortcuts.
+  * Settings: Number of complete matched 5-seed settings in that row.
+
+==============================================================================
+SLIDE 31: Result 7 · Scaling from 10 to 50 agents
+==============================================================================
+
+What to say:
+  - As teams grow, Temporal BayesG and IPPO keep improving, and Temporal stays on top from N
+    = 20 upwards.
+  - Adaptive BayesG does the opposite: its gap to Temporal widens from about −6 at N = 10 to
+    −23 at N = 40, where it wins none of 56 settings.
+  - This is part of the motivation for our NS-ELBO: Adaptive’s hand-made change score does
+    not scale well.
+
+Terms on this slide:
+  * Adaptive wins: Number of matched settings where Adaptive’s 5-seed mean beats Temporal’s.
+
+==============================================================================
+SLIDE 32: Result 8 · Resilience across all eight shock regimes
+==============================================================================
+
+What to say:
+  - Across the eight shock regimes there is a clear split. With clean information (no shock,
+    reward, action-only, churn) Networked-PPO is best.
+  - Under the four corruption shocks Networked-PPO collapses to between −17 and −34, while
+    Temporal BayesG stays near zero or positive.
+  - Adaptive BayesG trails Temporal in every regime. It matches Networked-PPO under
+    corruption and trails it under clean shocks.
+
+Terms on this slide:
+  * Transient: Corruption that stops at episode 85.
+  * Migrating: The shocked set moves every 30 episodes.
+  * Contagious: Corruption spreads to neighbours with probability 0.15.
+  * Topology churn: Communication links drop at random (probability 0.25).
+
+If asked:
+  ? Transient corruption, final checkpoint only: Adaptive − Temporal = +3.9 [+0.5, +7.3].
+    The late-window average is still negative.
+
+==============================================================================
+SLIDE 33: Result 9 · All 13 algorithms on a ring of 10: stealthy action vs sensor spoofing
+==============================================================================
+
+What to say:
+  - This compares all 13 algorithms on the same ring, under the clean-sensor shock (blue)
+    and the spoofing shock (orange).
+  - Methods that average messages without any defence, Networked-PPO, GAT and Pure-ELBO,
+    crash under spoofing.
+  - Robust rules hold up: gossip, the BayesG variants with explicit outlier rules, and the
+    median or trimmed-mean aggregators.
+
+Terms on this slide:
+  * Pure-ELBO: BayesG link weights from the instantaneous ELBO only, with no outlier rule or
+    memory.
+  * BayesG-Heuristic: BayesG plus an explicit penalty on neighbours whose features look far
+    off.
+  * BayesG-Legacy: The earlier BayesG version with an anomaly penalty.
+
+==============================================================================
+SLIDE 34: Result 9 · Full 13-algorithm table
+==============================================================================
+
+What to say:
+  - The full numbers behind the previous chart.
+  - In the spoofing column the order is: Gossip, Heuristic, Legacy, Temporal, Median, IPPO
+    first; then Adaptive, Pure-ELBO, GIB, Networked-PPO and GAT at the bottom.
+  - The spoofing drop column shows the same split: robust methods lose 38–52 points at the
+    shock, undefended averaging 59–75.
+
+Terms on this slide:
+  * Spoofing σ: Instability: standard deviation of return around the shock.
+  * Spoofing drop: Pre-shock mean minus post-shock minimum.
+  * Spoofing weight: Average soft link weight after the shock (1.00 = no attenuation).
+
+==============================================================================
+SLIDE 35: Result 10 · Selective edge pruning and connectivity after quarantine
+==============================================================================
+
+What to say:
+  - This study looks inside Temporal BayesG when hubs are attacked.
+  - It suppresses 80 to 90% of the edges coming from shocked hubs while keeping 71 to 82% of
+    healthy edges.
+  - There is a side effect on graphs that depend on hubs. On scale-free and SBM graphs,
+    cutting the hubs leaves the healthy agents split into pieces: algebraic connectivity
+    drops to zero and the largest connected group is only 42–56% of the network. Regular and
+    ring graphs stay connected.
+
+Terms on this slide:
+  * λ₂(H), Fiedler value: Algebraic connectivity of the healthy subgraph (masks thresholded
+    at 0.5). 0 means it has split into disconnected pieces.
+  * Giant component: Share of healthy agents in the largest connected group.
+  * Quarantine: Cutting the links to shocked agents.
+
+If asked:
+  ? This study uses a separate expanded benchmark (seeds 42–46, N = 12, k = 2), not the
+    5-seed focused cohort; its numbers are taken as reported.
+
+==============================================================================
+SLIDE 36: Result 11 · CoGNAC SysAdmin and pilot ablations
+==============================================================================
+
+What to say:
+  - The pilot ran the official CoGNAC SysAdmin task and ablations of Adaptive BayesG.
+  - On SysAdmin all methods are within a narrow band, about 1.9 to 2.15, so the task does
+    not separate them at 10 agents, the same conclusion as in our 840-run suite.
+  - In the ablations, removing reward prediction or temporal regularisation makes no
+    consistent difference: almost every interval overlaps zero. Adaptive is clearly better
+    than IPPO on consensus.
+
+Terms on this slide:
+  * Ablation: Remove one component and compare, to see whether it matters.
+  * CI > 0 / overlap / CI < 0: Number of the 16 settings where Adaptive is clearly better /
+    unclear / clearly worse.
+  * Δ: Mean difference Adaptive − variant, averaged over the settings of that task.
+
+==============================================================================
+SLIDE 37: Result 12 · Compute: CPU vs GPU and team size
+==============================================================================
+
+What to say:
+  - A practical note on compute. The GPU only helps the largest model: Adaptive BayesG at 50
+    agents runs 3.3 times faster.
+  - For small models, and for Independent PPO which loops over separate networks, the CPU is
+    faster, because GPU launch overhead dominates.
+
+Terms on this slide:
+  * CPU / GPU: CPU time divided by GPU time: above 1 means the GPU is faster.
+  * VRAM: Peak GPU memory.
+
+If asked:
+  ? The benchmark ran while the main CPU sweep was still active, so treat these timings as
+    observational.
+
+==============================================================================
+SLIDE 38: Inferences across all measured comparisons
+==============================================================================
+
+What to say:
+  - This table connects the comparisons. Communication helps when information is clean.
+    Undefended averaging fails when features are poisoned, and robust or temporal rules fix
+    it.
+  - Cutting hubs protects agents but can split hub-dependent graphs. Adaptive BayesG falls
+    behind in larger teams, and our NS-ELBO bound improves on it directly.
+
+==============================================================================
+SLIDE 39: Conclusions
+==============================================================================
+
+What to say:
+  - To conclude. We implemented all four extensions we were asked for, each tested and
+    without changing earlier results.
+  - NS-ELBO is our best variant. It beats Adaptive BayesG and IPPO significantly, and it
+    keeps its score when the shock time is random.
+  - We also report the negatives honestly: the change detector is too cautious for a
+    stealthy shock, and the mask penalty did not help.
+  - Across the full benchmark, the lesson is that communication is worth it, but only with a
+    rule that can learn to distrust a neighbour.

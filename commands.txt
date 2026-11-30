@@ -1,0 +1,212 @@
+# RL PROJECT COMMAND REFERENCE (Bash / Linux)
+# Run individual commands as needed; this file is a reference, not a script.
+# Training commands below use CPU for portability. Use distinct output directories
+# for new experiments to preserve existing results. CLI options override YAML.
+
+# 1. ENTER THE PROJECT
+cd /run/media/goldfinger/DevDrive/Projects/RL_Team/Decentralized-MARL-for-Networked-Agents-under-Non-Stationarity
+
+# 2. SETUP (only needed on a fresh installation)
+# Python 3.12 is the version used for the validated runs.
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e '.[dev,cognac,demo]'
+# Minimal installation without optional COGNAC/notebook dependencies:
+# .venv/bin/python -m pip install -e '.[dev]'
+# All commands below explicitly use .venv; activation is optional:
+source .venv/bin/activate
+
+# 3. LOCAL RESEARCH APPLICATION
+# Foreground: stop with Ctrl+C. Open http://127.0.0.1:8765/ in your browser.
+.venv/bin/python -m src.demo.server --port 8765 --runs results/research_demo
+# Alternative: background server (do not start both on the same port).
+.venv/bin/python -m src.demo.server --detach --port 8765 --runs results/research_demo
+# Alternative port:
+.venv/bin/python -m src.demo.server --port 8766 --runs results/research_demo
+# Inspect detached server logs:
+tail -n 80 results/research_demo/server.log
+# Inspect detached server process before stopping it:
+ps -p "$(cat results/research_demo/server.pid)" -o pid,args
+# Cancel any active training in the browser first. Then stop the verified server:
+kill "$(cat results/research_demo/server.pid)"
+# Browser workflow: select environment/algorithm/shock -> Start -> inspect progress.
+# Use Cancel for the active training job. Select a saved run to replay its frames.
+# Only one browser-launched training job runs at a time.
+
+# 4. QUICK TRAINING CHECK (5 episodes, short horizon, shock at episode 3)
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --total_episodes 5 --max_steps 5 \
+  --shock_step 3 --eval_interval 1 --eval_episodes 1 --record_trajectory \
+  --output_dir results/quick_adaptive
+
+# 5. ADAPTIVE BAYESG: PERSISTENT REWARD REDISTRIBUTION
+# Defaults: 10 agents, 100 episodes, horizon 30, shock at 50, fraction 0.3,
+# strength 1.0, seed 42, ring topology, consensus environment.
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --record_trajectory \
+  --output_dir results/adaptive_reward_run
+
+# 6. NO-SHOCK CONTROL
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --shock_step -1 --record_trajectory \
+  --output_dir results/adaptive_no_shock
+
+# 7. TRANSIENT REWARD SHOCK (active from episode 50 through 74)
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --shock_step 50 --shock_end_step 75 \
+  --record_trajectory --output_dir results/adaptive_transient_reward
+
+# 8. CHANGE REWARD SHOCK FRACTION, STRENGTH, AND SELECTION
+# Count = floor(num_agents * fraction + 0.5); nonzero selection needs >=2 agents.
+# Equal selected-agent rewards give zero transfers, regardless of strength.
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --shock_fraction 0.5 \
+  --reward_strength 2.0 --selection_mode hubs --topology scale_free \
+  --record_trajectory --output_dir results/adaptive_hub_reward
+
+# 9. ACTION SHOCK ONLY
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --shock_regime stealthy_action \
+  --shock_behavior adversarial --record_trajectory \
+  --output_dir results/adaptive_action_shock
+
+# 10. COMPOSE ACTION SHOCK WITH REWARD REDISTRIBUTION
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --shock_regime stealthy_action \
+  --shock_behavior adversarial --redistribute_rewards --reward_strength 1.0 \
+  --record_trajectory --output_dir results/adaptive_combined_shock
+
+# 11. COMPARE MAIN ALGORITHMS WITH THE SAME SETTINGS AND SEED
+for algorithm in ippo networked_ppo bayesg_temporal bayesg_adaptive; do
+  .venv/bin/python -m src.experiments.run_experiment \
+    --config configs/adaptive_reward.yaml --algorithm "$algorithm" --seed 42 \
+    --output_dir "results/comparison_seed42/$algorithm"
+done
+# Other available names: bayesg_pure_elbo, bayesg_heuristic, bayesg_legacy,
+# gat_ppo, median_gnn, trimmed_mean_gnn, gib_ppo, independent_ppo, gossip_ppo.
+# bayesg_legacy intentionally retains historical stochastic behavior.
+
+# 12. SWITCH ENVIRONMENTS / TOPOLOGY
+# COGNAC SysAdmin:
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --env_name cognac_sysadmin \
+  --topology scale_free --record_trajectory --output_dir results/sysadmin_adaptive
+# COGNAC Consensus:
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --env_name cognac_consensus \
+  --topology ring --record_trajectory --output_dir results/cognac_consensus_adaptive
+# Grid Firefighting (use its required physical grid topology):
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_reward.yaml --env_name cognac_firefighting_grid \
+  --topology grid --record_trajectory --output_dir results/fire_grid_adaptive
+# All registry names: consensus, cognac_sysadmin, cognac_consensus,
+# cognac_firefighting, cognac_firefighting_grid, cognac_flow.
+# Use the browser registry controls for environment-specific options/restrictions.
+
+# 13. FULL MATCHED-SEED BENCHMARK + ALL THREE ABLATIONS
+# 560 runs when COGNAC is installed: 2 environments x 2 topologies x 4 regimes
+# x 7 variants x 5 seeds. This is a substantial training workload.
+# Use a new output directory to preserve the original published run artifacts.
+.venv/bin/python -m src.experiments.run_adaptive_suite \
+  --workers 4 --episodes 100 --max-steps 30 --seeds 42 43 44 45 46 \
+  --output results/adaptive_suite_new
+# Resume an interrupted suite: repeat exactly the same command and configuration.
+# Completed matching jobs are skipped. This is job-level resume, not resumption
+# of a partially trained individual model from its checkpoint.
+# Short pipeline check (112 small runs; not performance evidence):
+.venv/bin/python -m src.experiments.run_adaptive_suite \
+  --workers 2 --episodes 4 --max-steps 3 --seeds 42 \
+  --output results/adaptive_suite_smoke
+# Regenerate aggregate report/figure from a suite's completed metrics:
+# This rewrites generated reports, including any manual edits to those reports.
+.venv/bin/python -m src.experiments.run_adaptive_suite \
+  --summarize --output results/adaptive_suite_new
+# View the EXISTING completed 560-run report (no retraining):
+cat results/adaptive_suite/REPORT.md
+# Existing figure: results/adaptive_suite/comparison_summary.png
+# Paired intervals/other metrics: results/adaptive_suite/paired_summary.json
+
+# 14. INDIVIDUAL ABLATIONS VIA YAML
+# Make a separate config, then edit algorithm.adaptive_options as described below.
+cp -n configs/adaptive_reward.yaml configs/adaptive_ablation.yaml
+# No reward prediction: reward_coef: 0.0
+# Fixed temporal weighting: adaptive_weighting: false
+# No temporal regularization: temporal_coef: 0.0
+# Change ONE option at a time, and use a separate output directory per ablation.
+.venv/bin/python -m src.experiments.run_experiment \
+  --config configs/adaptive_ablation.yaml --output_dir results/adaptive_ablation
+# The full benchmark command above already runs all three ablations automatically.
+
+# 15. PLOTS, METRICS, AND SAVED ARTIFACTS
+.venv/bin/python -m src.evaluation.plot_results \
+  --metrics_file results/adaptive_reward_run/metrics.json \
+  --output_dir results/adaptive_reward_run/plots
+.venv/bin/python -m json.tool results/adaptive_reward_run/config.json
+# Typical artifacts: config.json, metrics.json, model.pt, events.jsonl, steps.jsonl.
+# Actual frame recording is enabled by --record_trajectory.
+# Browser-created runs live under results/research_demo/<run-id>/.
+# CLI runs and browser runs use different discovery metadata: use browser-created
+# runs for the browser's saved-run picker; CLI artifacts can be inspected directly.
+
+# 16. LOCAL HTTP API (server must be running)
+curl -sS http://127.0.0.1:8765/api/environments
+curl -sS http://127.0.0.1:8765/api/runs
+# Set this to an actual ID returned by /api/runs, then run the desired commands:
+RUN_ID=replace_with_actual_run_id
+curl -sS "http://127.0.0.1:8765/api/runs/$RUN_ID"
+curl -sS "http://127.0.0.1:8765/api/runs/$RUN_ID/events?cursor=0"
+curl -sS "http://127.0.0.1:8765/api/runs/$RUN_ID/steps?cursor=0"
+curl -sS "http://127.0.0.1:8765/api/runs/$RUN_ID/artifacts/config.json"
+# Cancel that run if it is currently active:
+curl -sS -X POST "http://127.0.0.1:8765/api/runs/$RUN_ID/cancel"
+
+# 17. TESTS AND BASIC CODE CHECKS
+# Last validated full suite: 72 passing tests.
+.venv/bin/python -m pytest tests/ -q
+# New adaptive/shock/demo regression tests:
+.venv/bin/python -m pytest tests/test_adaptive_research.py -v
+# Inspect changes / whitespace errors:
+git status --short
+git diff --stat
+git diff --check
+
+# 18. COMMAND HELP AND RESEARCH NOTES
+.venv/bin/python -m src.experiments.run_experiment --help
+.venv/bin/python -m src.experiments.run_adaptive_suite --help
+.venv/bin/python -m src.demo.server --help
+cat docs/ADAPTIVE_RESEARCH.md
+# Adaptive BayesG remains experimental: the 560-run matrix did not establish
+# consistent superiority over corrected Temporal BayesG. See the report above.
+
+# 19. COMPLETE CONSENSUS FACTORIAL SWEEP (requested 28 November 2026)
+# 63,700 runs: 7 topologies x 13 algorithms x 5 agent counts x 5 seeds
+# x 7 shock regimes x 4 selection modes. Agent counts: 10,20,30,40,50.
+# Seeds: 69,67,420,42,50. 100 training episodes, up to 50 steps per episode.
+# Defaults: shock at 50, transient ends at 85, fraction 0.3, strength 1.0,
+# adversarial action behavior. Held-out evaluation every 10 episodes (4 episodes).
+# Existing native early termination is retained. No alias duplicates.
+# none selection disables agent shocks; topology churn still changes edges.
+# Start or resume (skip validated completed runs; retry incomplete/failed jobs):
+.venv/bin/python -m src.experiments.run_full_sweep --detach --workers 8
+# Status:
+.venv/bin/python -m src.experiments.run_full_sweep --status
+# Follow coordinator output; Ctrl+C stops tail, not training:
+tail -f results/full_consensus_sweep_2026_11_28/sweep.log
+# Graceful pause: verify the PID command first, then signal the coordinator.
+# Active jobs finish; no new jobs launch. Wait for progress state "paused".
+ps -p "$(cat results/full_consensus_sweep_2026_11_28/sweep.pid)" -o pid,args
+kill -TERM "$(cat results/full_consensus_sweep_2026_11_28/sweep.pid)"
+# Resume with the same start command. It uses the ORIGINAL frozen source snapshot,
+# even if project source files have since changed. Use a new --output for new code.
+# Inspect manifest and cumulative per-job summary:
+cat results/full_consensus_sweep_2026_11_28/manifest.json
+head -n 10 results/full_consensus_sweep_2026_11_28/summary.csv
+# All results live in results/full_consensus_sweep_2026_11_28/.
+# runs/consensus/<topology>/agents_<N>/<algorithm>/<regime>/<selection>/seed_<seed>/
+# Each run: config.json, metrics.json, model.pt, events.jsonl, learning_curve.png,
+# worker.log, job.json (completion marker/provenance). Step replay is disabled.
+# Root: manifest.json, jobs.jsonl, progress.json, progress.jsonl, summary.csv,
+# sweep.log, sweep.pid, source/ (frozen Python source + dependency inventory).
+# summary.csv includes attempt rows; on retries use the latest row per job key.
+# Sweep pauses after 20 failures in one invocation or below 5 GiB free disk space.
+# The machine must remain on and awake; restart/resume is manual after reboot.

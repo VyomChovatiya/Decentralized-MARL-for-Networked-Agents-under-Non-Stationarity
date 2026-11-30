@@ -1,0 +1,31 @@
+SINGLE-LAPTOP FOCUSED CONSENSUS STUDY
+
+7,650 cases selected from the original 63,700-case manifest.
+Retained algorithms: IPPO, Independent PPO, Networked PPO, Temporal BayesG,
+Adaptive BayesG. All seven topologies, five agent counts and five seeds remain.
+Six agent-targeted shock regimes use random selection. One no-shock control is
+represented by reward_redistribution with selection none. Communication-using
+algorithms also have one topology-churn condition. Scale-free and SBM graphs
+add hubs and boundary selections for reward redistribution and stealthy action.
+
+Training uses 100 episodes, up to 50 steps, CPU, fifteen workers. Evaluation uses
+four held-out episodes every ten training episodes. Completed matching cases
+are reused with their original frozen training implementation and source hash.
+This retains comparable evaluation curves while reducing repeated experiments.
+
+From the project root, start or resume
+
+
+Inspect status
+.venv/bin/python scripts/run_focused_sweep.py --status
+tail -f results/full_consensus_sweep_2026_11_28/sweep.log
+
+Output stays in results/full_consensus_sweep_2026_11_28/.
+focused_manifest.json and focused_jobs.jsonl define the reduced study.
+focused_summary.csv contains only the selected cases and reused results.
+progress.json tracks the 7,650-case target. Historical full-sweep summary.csv
+and excluded cases remain available. Models and metrics remain under runs/.
+The complete suite spans consensus only. COGNAC is outside this run's scope.
+
+Fifteen workers are the user-selected default. An explicit --workers override
+is available when adjusting concurrency for this machine.
